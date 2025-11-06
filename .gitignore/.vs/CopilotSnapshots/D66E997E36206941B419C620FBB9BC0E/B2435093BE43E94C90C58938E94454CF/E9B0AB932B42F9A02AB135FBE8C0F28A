@@ -1,0 +1,178 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using PetCareService.Domain.Entities;
+using PetCareService.Infrastructure.Data;
+
+namespace PetCareService.Infrastructure.Seeding;
+
+public class DataSeeder
+{
+ private readonly PetCareDbContext _db;
+ private readonly UserManager<IdentityUser> _userManager;
+ private readonly RoleManager<IdentityRole> _roleManager;
+ private readonly int _seedCount;
+
+ public DataSeeder(PetCareDbContext db, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager, IConfiguration configuration)
+ {
+ _db = db;
+ _userManager = userManager;
+ _roleManager = roleManager;
+ _seedCount = configuration.GetValue<int?>("Seeding:Count") ??5;
+ }
+
+ public async Task SeedAsync()
+ {
+ //0) Seed de identidad (roles y usuario admin)
+ await SeedIdentityAsync();
+
+ var rnd = new Random(1234);
+
+ //1) Clientes (N si no hay)
+ if (!await _db.Clientes.AnyAsync())
+ {
+ string[] nombres = ["Ana", "Luis", "María", "Juan", "Sofía", "Pedro", "Lucía", "Carlos", "Elena", "Miguel"]; 
+ string[] apellidos = ["Pérez", "Gómez", "Fernández", "Rodríguez", "López", "Díaz", "Ramírez", "Castro", "Sosa", "Torres"]; 
+ var clientes = Enumerable.Range(1, _seedCount).Select(i => new Cliente
+ {
+ Nombre = nombres[(i -1) % nombres.Length],
+ Apellido = apellidos[(i -1) % apellidos.Length],
+ Email = $"cliente{i}@example.com",
+ Telefono = $"555-{1000 + i}",
+ Direccion = $"Calle{i}"
+ }).ToList();
+ _db.Clientes.AddRange(clientes);
+ await _db.SaveChangesAsync();
+ }
+
+ //2) Mascotas (N si no hay)
+ if (!await _db.Mascotas.AnyAsync())
+ {
+ string[] especies = ["Perro", "Gato", "Ave", "Conejo", "Tortuga", "Hámster", "Pez", "Iguana", "Hurón", "Cerdo mini"];
+ string[] razas = ["Labrador", "Siames", "Canario", "Mini Lop", "Oreada", "Sirio", "Betta", "Iguana verde", "Hurón estándar", "Mini pig"];
+ var clientesIds = await _db.Clientes.Select(c => c.Id).ToListAsync();
+ if (clientesIds.Count ==0) return; // nada más que hacer si no hay clientes
+ var mascotas = Enumerable.Range(1, _seedCount).Select(i => new Mascota
+ {
+ Nombre = i %2 ==0 ? $"Fido{i}" : $"Mishi{i}",
+ Especie = especies[(i -1) % especies.Length],
+ Raza = razas[(i -1) % razas.Length],
+ FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-rnd.Next(1,12)).AddDays(-rnd.Next(0,365))),
+ ClienteId = clientesIds[rnd.Next(clientesIds.Count)]
+ }).ToList();
+ _db.Mascotas.AddRange(mascotas);
+ await _db.SaveChangesAsync();
+ }
+
+ //3) Veterinarios (N si no hay)
+ if (!await _db.Veterinarios.AnyAsync())
+ {
+ string[] nombresV = ["Carla", "Diego", "Laura", "Andrés", "Marta", "Pablo", "Valeria", "Hernán", "Nadia", "Sergio"]; 
+ string[] apellidosV = ["Suárez", "López", "García", "Paz", "Sosa", "Ibarra", "Cano", "Rey", "Ocampo", "Silva"]; 
+ var veterinarios = Enumerable.Range(1, _seedCount).Select(i => new Veterinario
+ {
+ Nombre = nombresV[(i -1) % nombresV.Length],
+ Apellido = apellidosV[(i -1) % apellidosV.Length],
+ Matricula = $"VET-{i:000}",
+ Email = $"vet{i}@example.com",
+ Telefono = $"555-{1100 + i}"
+ }).ToList();
+ _db.Veterinarios.AddRange(veterinarios);
+ await _db.SaveChangesAsync();
+ }
+
+ //4) Servicios (N si no hay)
+ if (!await _db.Servicios.AnyAsync())
+ {
+ var baseServicios = new (string Nombre, string Descripcion, decimal Costo)[]
+ {
+ ("Consulta General", "Revisión de rutina",30.00m),
+ ("Vacunación", "Aplicación de vacunas",20.00m),
+ ("Desparasitación", "Tratamiento antiparasitario",15.00m),
+ ("Control dental", "Limpieza dental",45.00m),
+ ("Radiografía", "Placas radiográficas",60.00m)
+ };
+ var servicios = Enumerable.Range(1, _seedCount).Select(i =>
+ {
+ var tpl = baseServicios[(i -1) % baseServicios.Length];
+ return new Servicio
+ {
+ Nombre = tpl.Nombre,
+ Descripcion = tpl.Descripcion,
+ CostoBase = tpl.Costo
+ };
+ }).ToList();
+ _db.Servicios.AddRange(servicios);
+ await _db.SaveChangesAsync();
+ }
+
+ //5) Consultas (N si no hay)
+ if (!await _db.Consultas.AnyAsync())
+ {
+ var mascotasIds = await _db.Mascotas.Select(m => m.Id).ToListAsync();
+ var vetsIds = await _db.Veterinarios.Select(v => v.Id).ToListAsync();
+ if (mascotasIds.Count ==0 || vetsIds.Count ==0) return;
+ var consultas = Enumerable.Range(1, _seedCount).Select(i => new Consulta
+ {
+ Fecha = DateTime.UtcNow.AddDays(-i),
+ MascotaId = mascotasIds[rnd.Next(mascotasIds.Count)],
+ VeterinarioId = vetsIds[rnd.Next(vetsIds.Count)],
+ Total =0m
+ }).ToList();
+ _db.Consultas.AddRange(consultas);
+ await _db.SaveChangesAsync();
+
+ //6) DetallesConsulta (N) - un detalle por consulta
+ var serviciosIds = await _db.Servicios.Select(s => new { s.Id, s.CostoBase }).ToListAsync();
+ var detalles = new List<DetalleConsulta>();
+ foreach (var c in consultas)
+ {
+ var srv = serviciosIds[rnd.Next(serviciosIds.Count)];
+ var cantidad =1;
+ var precio = srv.CostoBase;
+ detalles.Add(new DetalleConsulta
+ {
+ ConsultaId = c.Id,
+ ServicioId = srv.Id,
+ Cantidad = cantidad,
+ PrecioUnitario = precio,
+ Subtotal = precio * cantidad
+ });
+ }
+ _db.DetallesConsulta.AddRange(detalles);
+ foreach (var c in consultas)
+ {
+ c.Total = detalles.Where(d => d.ConsultaId == c.Id).Sum(d => d.Subtotal);
+ }
+ await _db.SaveChangesAsync();
+ }
+ }
+
+ private async Task SeedIdentityAsync()
+ {
+ const string adminRole = "Admin";
+ const string userRole = "User";
+ const string adminEmail = "admin@petcare.local";
+ const string adminPassword = "P@ssw0rd!23";
+
+ if (!await _roleManager.RoleExistsAsync(adminRole))
+ {
+ await _roleManager.CreateAsync(new IdentityRole(adminRole));
+ }
+ if (!await _roleManager.RoleExistsAsync(userRole))
+ {
+ await _roleManager.CreateAsync(new IdentityRole(userRole));
+ }
+
+ var admin = await _userManager.FindByEmailAsync(adminEmail);
+ if (admin == null)
+ {
+ admin = new IdentityUser { UserName = adminEmail, Email = adminEmail, EmailConfirmed = true };
+ var createResult = await _userManager.CreateAsync(admin, adminPassword);
+ if (createResult.Succeeded)
+ {
+ await _userManager.AddToRoleAsync(admin, adminRole);
+ }
+ }
+ }
+}

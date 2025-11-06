@@ -1,0 +1,31 @@
+@page
+@model PetCareService.Web.Pages.Servicios.CreateModel
+@{
+ ViewData["Title"] = "Nuevo Servicio";
+}
+<h1>Nuevo servicio</h1>
+<hr />
+<form method="post" class="row g-3">
+ <div class="col-md-6">
+ <label asp-for="Input.Nombre" class="form-label"></label>
+ <input asp-for="Input.Nombre" class="form-control" />
+ <span asp-validation-for="Input.Nombre" class="text-danger"></span>
+ </div>
+ <div class="col-md-6">
+ <label asp-for="Input.CostoBase" class="form-label"></label>
+ <input asp-for="Input.CostoBase" class="form-control" />
+ <span asp-validation-for="Input.CostoBase" class="text-danger"></span>
+ </div>
+ <div class="col-12">
+ <label asp-for="Input.Descripcion" class="form-label"></label>
+ <textarea asp-for="Input.Descripcion" class="form-control" rows="3"></textarea>
+ <span asp-validation-for="Input.Descripcion" class="text-danger"></span>
+ </div>
+ <div class="col-12">
+ <button type="submit" class="btn btn-primary">Guardar</button>
+ <a asp-page="Index" class="btn btn-secondary ms-2">Cancelar</a>
+ </div>
+</form>
+@section Scripts{
+ <partial name="_ValidationScriptsPartial" />
+}

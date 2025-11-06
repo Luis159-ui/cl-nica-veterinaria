@@ -1,0 +1,22 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using PetCareService.Domain.Entities;
+using PetCareService.Domain.Repositories;
+
+namespace PetCareService.Web.Pages.Clientes;
+
+public class CreateModel(IUnitOfWork uow) : PageModel
+{
+ [BindProperty]
+ public Cliente Input { get; set; } = new();
+
+ public void OnGet() {}
+
+ public async Task<IActionResult> OnPostAsync()
+ {
+ if (!ModelState.IsValid) return Page();
+ await uow.Clientes.AddAsync(Input);
+ await uow.CommitAsync();
+ return RedirectToPage("Index");
+ }
+}

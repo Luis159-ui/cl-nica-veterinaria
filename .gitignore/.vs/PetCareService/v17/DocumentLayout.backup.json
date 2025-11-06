@@ -1,0 +1,1249 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.infrastructure\\repositories\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|solutionrelative:petcareservice.infrastructure\\repositories\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.infrastructure\\seeding\\dataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|solutionrelative:petcareservice.infrastructure\\seeding\\dataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\areas\\identity\\pages\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\areas\\identity\\pages\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\clientes\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\clientes\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\veterinarios\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\veterinarios\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\delete.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\consultas\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\consultas\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\create.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\edit.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\servicios\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\servicios\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\mascotas\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\mascotas\\details.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\areas\\identity\\pages\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\areas\\identity\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\areas\\identity\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\models\\paginationmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\models\\paginationmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\shared\\_pagination.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\shared\\_pagination.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.infrastructure\\data\\petcaredbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|solutionrelative:petcareservice.infrastructure\\data\\petcaredbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\admin\\reset.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\admin\\reset.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\admin\\reset.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\admin\\reset.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{937B0195-40AB-4096-AC73-8376D2EBAD18}|PetCareService.Domain\\PetCareService.Domain.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.domain\\entities\\consulta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{937B0195-40AB-4096-AC73-8376D2EBAD18}|PetCareService.Domain\\PetCareService.Domain.csproj|solutionrelative:petcareservice.domain\\entities\\consulta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\pages\\dashboard\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\pages\\dashboard\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.web\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C534F030-DEB1-48A2-8C82-C42DCF7EA1F8}|PetCareService.Web\\PetCareService.Web.csproj|solutionrelative:petcareservice.web\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{937B0195-40AB-4096-AC73-8376D2EBAD18}|PetCareService.Domain\\PetCareService.Domain.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.domain\\repositories\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{937B0195-40AB-4096-AC73-8376D2EBAD18}|PetCareService.Domain\\PetCareService.Domain.csproj|solutionrelative:petcareservice.domain\\repositories\\igenericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.infrastructure\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|solutionrelative:petcareservice.infrastructure\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{937B0195-40AB-4096-AC73-8376D2EBAD18}|PetCareService.Domain\\PetCareService.Domain.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.domain\\repositories\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{937B0195-40AB-4096-AC73-8376D2EBAD18}|PetCareService.Domain\\PetCareService.Domain.csproj|solutionrelative:petcareservice.domain\\repositories\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|c:\\users\\usuario\\source\\repos\\petcareservice\\petcareservice.infrastructure\\migrations\\20251106003644_uniqueconstraints_and_dailyconsulta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6B0DECC8-A087-46ED-BDB8-F0E44E6A35CA}|PetCareService.Infrastructure\\PetCareService.Infrastructure.csproj|solutionrelative:petcareservice.infrastructure\\migrations\\20251106003644_uniqueconstraints_and_dailyconsulta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "GenericRepository.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Repositories\\GenericRepository.cs",
+              "RelativeDocumentMoniker": "PetCareService.Infrastructure\\Repositories\\GenericRepository.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Repositories\\GenericRepository.cs",
+              "RelativeToolTip": "PetCareService.Infrastructure\\Repositories\\GenericRepository.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T23:46:24.553Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "IGenericRepository.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Domain\\Repositories\\IGenericRepository.cs",
+              "RelativeDocumentMoniker": "PetCareService.Domain\\Repositories\\IGenericRepository.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Domain\\Repositories\\IGenericRepository.cs",
+              "RelativeToolTip": "PetCareService.Domain\\Repositories\\IGenericRepository.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAIBXwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T23:46:03.911Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "PetCareService.Web\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\appsettings.Development.json",
+              "RelativeToolTip": "PetCareService.Web\\appsettings.Development.json",
+              "ViewState": "AgIAAAoAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-05T19:59:17.953Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\appsettings.json",
+              "RelativeDocumentMoniker": "PetCareService.Web\\appsettings.json",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\appsettings.json",
+              "RelativeToolTip": "PetCareService.Web\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-05T19:58:53.558Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UnitOfWork.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "RelativeDocumentMoniker": "PetCareService.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "RelativeToolTip": "PetCareService.Infrastructure\\Repositories\\UnitOfWork.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAxwCwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T19:45:25.41Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "20251106003644_UniqueConstraints_And_DailyConsulta.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Migrations\\20251106003644_UniqueConstraints_And_DailyConsulta.cs",
+              "RelativeDocumentMoniker": "PetCareService.Infrastructure\\Migrations\\20251106003644_UniqueConstraints_And_DailyConsulta.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Migrations\\20251106003644_UniqueConstraints_And_DailyConsulta.cs",
+              "RelativeToolTip": "PetCareService.Infrastructure\\Migrations\\20251106003644_UniqueConstraints_And_DailyConsulta.cs",
+              "ViewState": "AgIAAIkAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T00:39:48.575Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "IUnitOfWork.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Domain\\Repositories\\IUnitOfWork.cs",
+              "RelativeDocumentMoniker": "PetCareService.Domain\\Repositories\\IUnitOfWork.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Domain\\Repositories\\IUnitOfWork.cs",
+              "RelativeToolTip": "PetCareService.Domain\\Repositories\\IUnitOfWork.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAIBXwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T23:48:23.082Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "PetCareDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Data\\PetCareDbContext.cs",
+              "RelativeDocumentMoniker": "PetCareService.Infrastructure\\Data\\PetCareDbContext.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Data\\PetCareDbContext.cs",
+              "RelativeToolTip": "PetCareService.Infrastructure\\Data\\PetCareDbContext.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAIBZwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T20:28:25.504Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Dashboard\\Index.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAAF4AAAAAAAAAAABRwGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T23:04:42.883Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Dashboard\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Dashboard\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Dashboard\\Index.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Dashboard\\Index.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T23:05:00.184Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T23:19:56.049Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "PetCareService.Web\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "PetCareService.Web\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAABYAAAAAAAAAAIBJwBgAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-11-05T23:05:35.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "Reset.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Admin\\Reset.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Admin\\Reset.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Admin\\Reset.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Admin\\Reset.cshtml",
+              "ViewState": "AgIAABkAAAAAAAAAAIBJwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-05T20:46:02.727Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "Reset.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Admin\\Reset.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Admin\\Reset.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Admin\\Reset.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Admin\\Reset.cshtml.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAABRwC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T20:46:41.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "Consulta.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Domain\\Entities\\Consulta.cs",
+              "RelativeDocumentMoniker": "PetCareService.Domain\\Entities\\Consulta.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Domain\\Entities\\Consulta.cs",
+              "RelativeToolTip": "PetCareService.Domain\\Entities\\Consulta.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAIBHwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-05T21:08:12.097Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Areas\\Identity\\Pages\\Account\\Login.cshtml",
+              "ViewState": "AgIAAEkAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:46:43.299Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Program.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Program.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Program.cs",
+              "RelativeToolTip": "PetCareService.Web\\Program.cs",
+              "ViewState": "AgIAAHsAAAAAAAAAAIBJwCAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:43:46.896Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Areas\\Identity\\Pages\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Areas\\Identity\\Pages\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Areas\\Identity\\Pages\\_ViewImports.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Areas\\Identity\\Pages\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T14:02:44.608Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DataSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Seeding\\DataSeeder.cs",
+              "RelativeDocumentMoniker": "PetCareService.Infrastructure\\Seeding\\DataSeeder.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Infrastructure\\Seeding\\DataSeeder.cs",
+              "RelativeToolTip": "PetCareService.Infrastructure\\Seeding\\DataSeeder.cs",
+              "ViewState": "AgIAAJ4CAAAAAAAAAABRwEYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:04:59.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Views\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAACAAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:47:03.226Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "PaginationModel.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Models\\PaginationModel.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Models\\PaginationModel.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Models\\PaginationModel.cs",
+              "RelativeToolTip": "PetCareService.Web\\Models\\PaginationModel.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAABfwAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T15:38:36.312Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "_Pagination.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Shared\\_Pagination.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Shared\\_Pagination.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Shared\\_Pagination.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Shared\\_Pagination.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAABRwDAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T15:38:45.333Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Areas\\Identity\\Pages\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Areas\\Identity\\Pages\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Areas\\Identity\\Pages\\_ViewStart.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Areas\\Identity\\Pages\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T14:02:32.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Create.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Create.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Create.cshtml",
+              "ViewState": "AgIAACkAAAAAAAAAAIBJwCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:10:59.523Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Index.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Index.cshtml.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAEBVwDYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:10:51.378Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Index.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Index.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Index.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAIBJwGIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:10:43.889Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Create.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Create.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Create.cshtml.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAABRwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:11:05.602Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\_ViewStart.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:09:48.39Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\_ViewImports.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAEAAAAAAAAAAIBJwAMAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:09:42.385Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "Details.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Details.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Details.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Details.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Details.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:38.934Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Edit.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:38.796Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Create.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Create.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Create.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAIBJwDcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:38.64Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "Edit.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Edit.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Edit.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Edit.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Edit.cshtml.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAABRwDkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:38.533Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Create.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Create.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:38.381Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Create.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Create.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Create.cshtml.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAABRwBQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:38.286Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Details.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Details.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Details.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:38.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Edit.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Edit.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Edit.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Edit.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Edit.cshtml.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAABRwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:38.049Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Delete.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:37.909Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Delete.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Delete.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Delete.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Delete.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Delete.cshtml.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAABRwB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:37.81Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Edit.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Edit.cshtml",
+              "ViewState": "AgIAAIUAAAAAAAAAAIBJwIcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:37.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Delete.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Delete.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Delete.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Delete.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Delete.cshtml.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAEBVwCoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:37.514Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Create.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Create.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Create.cshtml",
+              "ViewState": "AgIAAHoAAAAAAAAAAABRwH0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:37.239Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Details.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Details.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Details.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Details.cshtml",
+              "ViewState": "AgIAADEAAAAAAAAAAABBwDIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:36.942Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Edit.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Edit.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Edit.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Edit.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Edit.cshtml.cs",
+              "ViewState": "AgIAAIcAAAAAAAAAAEBVwIsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:36.731Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Delete.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:36.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Create.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Create.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Create.cshtml.cs",
+              "ViewState": "AgIAAHsAAAAAAAAAAIBZwIAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:36.252Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Details.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Details.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Details.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:35.988Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Details.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Details.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Details.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Details.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Details.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:35.88Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Edit.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:35.736Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Edit.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Edit.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Edit.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Edit.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Edit.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:35.639Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Delete.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:35.489Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Details.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Details.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Details.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Details.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Details.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:35.395Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Create.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Create.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Create.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:35.256Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Create.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Create.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Create.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:35.146Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Delete.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Delete.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Delete.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Delete.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Delete.cshtml.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAEBVwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:35.044Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Details.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Details.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Details.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:34.715Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Delete.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:34.575Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Delete.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Delete.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Delete.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Delete.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Delete.cshtml.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAIBJwC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:34.464Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Create.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Create.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Create.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Create.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Create.cshtml.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAABBwFsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:34.276Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Edit.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:17:33.912Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Details.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Details.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Details.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Details.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Details.cshtml.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAABRwBMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:17:33.517Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Index.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Index.cshtml.cs",
+              "ViewState": "AgIAAHAAAAAAAAAAAEBVwHQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:14:04.115Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Consultas\\Index.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Consultas\\Index.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Consultas\\Index.cshtml",
+              "ViewState": "AgIAALcAAAAAAAAAAIBJwLkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:13:56.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Index.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Index.cshtml.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAIBZwDcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:13:48.412Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Servicios\\Index.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Servicios\\Index.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Servicios\\Index.cshtml",
+              "ViewState": "AgIAAFYAAAAAAAAAAIBJwFgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:13:42.526Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAFwAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:13:11.64Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Index.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Index.cshtml.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAEBVwDYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:12:40.398Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Veterinarios\\Index.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Veterinarios\\Index.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Veterinarios\\Index.cshtml",
+              "ViewState": "AgIAAF4AAAAAAAAAAIBJwGAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:12:33.103Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Index.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Index.cshtml.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAABRwDcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:12:26.904Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Index.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Mascotas\\Index.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Mascotas\\Index.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Mascotas\\Index.cshtml",
+              "ViewState": "AgIAAF4AAAAAAAAAAIBJwGAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:12:19.856Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Details.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Details.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Details.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Details.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Details.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:11:44.732Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Details.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Details.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Details.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:11:38.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Delete.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Delete.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Delete.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Delete.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Delete.cshtml.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAIBJwCQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:11:31.103Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Delete.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Delete.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Delete.cshtml",
+              "ViewState": "AgIAABQAAAAAAAAAAIBJwBYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:11:25.448Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Edit.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Edit.cshtml.cs",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Edit.cshtml.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Edit.cshtml.cs",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Edit.cshtml.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAABRwCUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-02T13:11:19.148Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Edit.cshtml",
+              "RelativeDocumentMoniker": "PetCareService.Web\\Pages\\Clientes\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\source\\repos\\PetCareService\\PetCareService.Web\\Pages\\Clientes\\Edit.cshtml",
+              "RelativeToolTip": "PetCareService.Web\\Pages\\Clientes\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-02T13:11:13.109Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

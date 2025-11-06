@@ -1,0 +1,41 @@
+﻿@page
+@model PetCareService.Web.Pages.Clientes.CreateModel
+@{
+ ViewData["Title"] = "Nuevo Cliente";
+}
+<h1>Nuevo cliente</h1>
+<hr />
+<form method="post" class="row g-3">
+ <div class="col-md-6">
+ <label asp-for="Input.Nombre" class="form-label"></label>
+ <input asp-for="Input.Nombre" class="form-control" />
+ <span asp-validation-for="Input.Nombre" class="text-danger"></span>
+ </div>
+ <div class="col-md-6">
+ <label asp-for="Input.Apellido" class="form-label"></label>
+ <input asp-for="Input.Apellido" class="form-control" />
+ <span asp-validation-for="Input.Apellido" class="text-danger"></span>
+ </div>
+ <div class="col-md-6">
+ <label asp-for="Input.Email" class="form-label"></label>
+ <input asp-for="Input.Email" class="form-control" />
+ <span asp-validation-for="Input.Email" class="text-danger"></span>
+ </div>
+ <div class="col-md-6">
+ <label asp-for="Input.Telefono" class="form-label"></label>
+ <input asp-for="Input.Telefono" class="form-control" />
+ <span asp-validation-for="Input.Telefono" class="text-danger"></span>
+ </div>
+ <div class="col-12">
+ <label asp-for="Input.Direccion" class="form-label"></label>
+ <input asp-for="Input.Direccion" class="form-control" />
+ <span asp-validation-for="Input.Direccion" class="text-danger"></span>
+ </div>
+ <div class="col-12">
+ <button type="submit" class="btn btn-primary">Guardar</button>
+ <a asp-page="Index" class="btn btn-secondary ms-2">Cancelar</a>
+ </div>
+</form>
+@section Scripts{
+ <partial name="_ValidationScriptsPartial" />
+}

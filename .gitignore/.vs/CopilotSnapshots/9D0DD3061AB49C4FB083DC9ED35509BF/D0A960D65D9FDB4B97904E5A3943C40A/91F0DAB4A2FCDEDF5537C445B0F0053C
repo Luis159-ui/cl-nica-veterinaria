@@ -1,0 +1,26 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using PetCareService.Domain.Entities;
+using PetCareService.Domain.Repositories;
+
+namespace PetCareService.Web.Pages.Veterinarios;
+
+public class DeleteModel(IUnitOfWork uow) : PageModel
+{
+ [BindProperty(SupportsGet = true)] public int Id { get; set; }
+ public Veterinario? Entity { get; set; }
+ public async Task<IActionResult> OnGetAsync()
+ {
+ Entity = await uow.Veterinarios.GetByIdAsync(Id);
+ if (Entity == null) return NotFound();
+ return Page();
+ }
+ public async Task<IActionResult> OnPostAsync()
+ {
+ var entity = await uow.Veterinarios.GetByIdAsync(Id);
+ if (entity == null) return NotFound();
+ uow.Veterinarios.Remove(entity);
+ await uow.CommitAsync();
+ return RedirectToPage("Index");
+ }
+}

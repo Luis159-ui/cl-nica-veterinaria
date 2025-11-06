@@ -1,0 +1,662 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using PetCareService.Domain.Entities;
+using PetCareService.Infrastructure.Data;
+
+namespace PetCareService.Infrastructure.Seeding;
+
+public class DataSeeder
+{
+ private readonly PetCareDbContext _db;
+ private readonly UserManager<IdentityUser> _userManager;
+ private readonly RoleManager<IdentityRole> _roleManager;
+ private readonly ILogger<DataSeeder> _logger;
+
+ public DataSeeder(PetCareDbContext db, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager, ILogger<DataSeeder> logger)
+ {
+ _db = db;
+ _userManager = userManager;
+ _roleManager = roleManager;
+ _logger = logger;
+ }
+
+ // Eliminar datos de entidades de dominio (no toca tablas de identidad)
+ public async Task ClearDomainDataAsync()
+ {
+ await using var tx = await _db.Database.BeginTransactionAsync();
+ try
+ {
+ // Borrar en orden de FK para evitar violaciones
+ await _db.DetallesConsulta.ExecuteDeleteAsync();
+ await _db.Consultas.ExecuteDeleteAsync();
+ await _db.Mascotas.ExecuteDeleteAsync();
+ await _db.Servicios.ExecuteDeleteAsync();
+ await _db.Veterinarios.ExecuteDeleteAsync();
+ await _db.Clientes.ExecuteDeleteAsync();
+ await tx.CommitAsync();
+ _logger.LogInformation("DataSeeder: datos de dominio eliminados correctamente.");
+ }
+ catch (Exception ex)
+ {
+ await tx.RollbackAsync();
+ _logger.LogError(ex, "DataSeeder: error al eliminar datos de dominio.");
+ throw;
+ }
+ }
+
+ // NUEVO: Eliminar el último lote insertado (aprox. últimos N por entidad)
+ public async Task RemoveLastInsertedBatchAsync(int countPerEntity)
+ {
+ if (countPerEntity <=0) return;
+ await using var tx = await _db.Database.BeginTransactionAsync();
+ try
+ {
+ //1) DetallesConsulta (hoja)
+ var lastDetalleIds = await _db.DetallesConsulta
+ .OrderByDescending(d => d.Id)
+ .Select(d => d.Id)
+ .Take(countPerEntity)
+ .ToListAsync();
+ if (lastDetalleIds.Count >0)
+ {
+ await _db.DetallesConsulta.Where(d => lastDetalleIds.Contains(d.Id)).ExecuteDeleteAsync();
+ }
+
+ //2) Consultas
+ var lastConsultaIds = await _db.Consultas
+ .OrderByDescending(c => c.Id)
+ .Select(c => c.Id)
+ .Take(countPerEntity)
+ .ToListAsync();
+ if (lastConsultaIds.Count >0)
+ {
+ await _db.Consultas.Where(c => lastConsultaIds.Contains(c.Id)).ExecuteDeleteAsync();
+ }
+
+ //3) Mascotas (cascadeará a consultas restantes de esas mascotas)
+ var lastMascotaIds = await _db.Mascotas
+ .OrderByDescending(m => m.Id)
+ .Select(m => m.Id)
+ .Take(countPerEntity)
+ .ToListAsync();
+ if (lastMascotaIds.Count >0)
+ {
+ await _db.Mascotas.Where(m => lastMascotaIds.Contains(m.Id)).ExecuteDeleteAsync();
+ }
+
+ //4) Servicios (cascadeará a detalles)
+ var lastServicioIds = await _db.Servicios
+ .OrderByDescending(s => s.Id)
+ .Select(s => s.Id)
+ .Take(countPerEntity)
+ .ToListAsync();
+ if (lastServicioIds.Count >0)
+ {
+ await _db.Servicios.Where(s => lastServicioIds.Contains(s.Id)).ExecuteDeleteAsync();
+ }
+
+ //5) Veterinarios (cascadeará a consultas)
+ var lastVetIds = await _db.Veterinarios
+ .OrderByDescending(v => v.Id)
+ .Select(v => v.Id)
+ .Take(countPerEntity)
+ .ToListAsync();
+ if (lastVetIds.Count >0)
+ {
+ await _db.Veterinarios.Where(v => lastVetIds.Contains(v.Id)).ExecuteDeleteAsync();
+ }
+
+ //6) Clientes (cascadeará a mascotas -> consultas -> detalles)
+ var lastClienteIds = await _db.Clientes
+ .OrderByDescending(c => c.Id)
+ .Select(c => c.Id)
+ .Take(countPerEntity)
+ .ToListAsync();
+ if (lastClienteIds.Count >0)
+ {
+ await _db.Clientes.Where(c => lastClienteIds.Contains(c.Id)).ExecuteDeleteAsync();
+ }
+
+ await tx.CommitAsync();
+ _logger.LogInformation("DataSeeder: RemoveLastInsertedBatchAsync({Count}) completado.", countPerEntity);
+ }
+ catch (Exception ex)
+ {
+ await tx.RollbackAsync();
+ _logger.LogError(ex, "DataSeeder: error en RemoveLastInsertedBatchAsync.");
+ throw;
+ }
+ }
+
+ // Eliminar todos los datos: dominio + identidad (usuarios, roles)
+ public async Task ClearAllDataAsync()
+ {
+ //1) Borrar dominio primero
+ await ClearDomainDataAsync();
+
+ //2) Borrar identidad (usuarios y roles)
+ try
+ {
+ // Usuarios primero
+ var users = await _userManager.Users.ToListAsync();
+ foreach (var u in users)
+ {
+ var res = await _userManager.DeleteAsync(u);
+ if (!res.Succeeded)
+ {
+ foreach (var e in res.Errors)
+ _logger.LogWarning("ClearAllData: no se pudo eliminar usuario {User}: {Code} - {Desc}", u.Email, e.Code, e.Description);
+ }
+ }
+
+ // Roles después
+ var roles = await _roleManager.Roles.ToListAsync();
+ foreach (var r in roles)
+ {
+ var res = await _roleManager.DeleteAsync(r);
+ if (!res.Succeeded)
+ {
+ foreach (var e in res.Errors)
+ _logger.LogWarning("ClearAllData: no se pudo eliminar rol {Role}: {Code} - {Desc}", r.Name, e.Code, e.Description);
+ }
+ }
+ _logger.LogInformation("DataSeeder: identidad eliminada correctamente.");
+ }
+ catch (Exception ex)
+ {
+ _logger.LogError(ex, "DataSeeder: error al eliminar identidad.");
+ throw;
+ }
+ }
+
+ public async Task SeedAsync()
+ {
+ try
+ {
+ await SeedIdentityAsync();
+
+ const int desiredPerEntity =50; // límite superior por entidad
+ var rnd = new Random();
+ var tag = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
+
+ // Contadores actuales
+ var clientesCount = await _db.Clientes.CountAsync();
+ var mascotasCount = await _db.Mascotas.CountAsync();
+ var vetsCount = await _db.Veterinarios.CountAsync();
+ var serviciosCount = await _db.Servicios.CountAsync();
+ var consultasCount = await _db.Consultas.CountAsync();
+
+ int needClientes = Math.Max(0, desiredPerEntity - clientesCount);
+ int needMascotas = Math.Max(0, desiredPerEntity - mascotasCount);
+ int needVets = Math.Max(0, desiredPerEntity - vetsCount);
+ int needServicios = Math.Max(0, desiredPerEntity - serviciosCount);
+ int needConsultas = Math.Max(0, desiredPerEntity - consultasCount);
+
+ if (needClientes + needMascotas + needVets + needServicios + needConsultas ==0)
+ {
+ _logger.LogInformation("DataSeeder: no se requieren datos adicionales.");
+ return;
+ }
+
+ // HashSets para evitar duplicados en campos clave
+ var existingClienteEmails = new HashSet<string>(await _db.Clientes.Where(c => c.Email != null).Select(c => c.Email!).ToListAsync(), StringComparer.OrdinalIgnoreCase);
+ var existingVetMatriculas = new HashSet<string>(await _db.Veterinarios.Where(v => v.Matricula != null).Select(v => v.Matricula!).ToListAsync(), StringComparer.OrdinalIgnoreCase);
+ var existingVetEmails = new HashSet<string>(await _db.Veterinarios.Where(v => v.Email != null).Select(v => v.Email!).ToListAsync(), StringComparer.OrdinalIgnoreCase);
+ var existingServicioNames = new HashSet<string>(await _db.Servicios.Select(s => s.Nombre).ToListAsync(), StringComparer.OrdinalIgnoreCase);
+
+ string NextUnique(HashSet<string> set, Func<string> generator)
+ {
+ for (int i =0; i <10000; i++)
+ {
+ var value = generator();
+ if (!set.Contains(value))
+ {
+ set.Add(value);
+ return value;
+ }
+ }
+ // fallback con GUID para garantizar unicidad extrema
+ var guid = Guid.NewGuid().ToString("N");
+ var fallback = generator() + "-" + guid;
+ set.Add(fallback);
+ return fallback;
+ }
+
+ //1) Clientes
+ string[] nombres = ["Ana","Luis","María","Juan","Sofía","Carla","Diego","Laura","Andrés","Marta","Pedro","Lucía","Valentina","Mateo","Camila"]; 
+ string[] apellidos = ["Pérez","Gómez","Fernández","Rodríguez","López","García","Suárez","Sosa","Paz","Díaz"]; 
+ var newClientes = new List<Cliente>(needClientes);
+ for (int i =1; i <= needClientes; i++)
+ {
+ var nombre = nombres[rnd.Next(nombres.Length)];
+ var apellido = apellidos[rnd.Next(apellidos.Length)];
+ var email = NextUnique(existingClienteEmails, () => $"{nombre.ToLower()}.{apellido.ToLower()}.{clientesCount + i}@example.com");
+ var telefono = $"555-{1000 + clientesCount + i:D4}";
+ newClientes.Add(new Cliente
+ {
+ Nombre = nombre,
+ Apellido = apellido,
+ Email = email,
+ Telefono = telefono,
+ Direccion = $"Calle {clientesCount + i}"
+ });
+ }
+ _db.Clientes.AddRange(newClientes);
+
+ //2) Mascotas
+ string[] especies = ["Perro", "Gato", "Ave", "Conejo", "Tortuga"]; 
+ string[] razas = ["Labrador", "Siames", "Canario", "Mini Lop", "Oreada"]; 
+ var allClientesIds = await _db.Clientes.AsNoTracking().Select(c => c.Id).ToListAsync();
+ var newMascotas = new List<Mascota>(needMascotas);
+ for (int i =1; i <= needMascotas; i++)
+ {
+ var nombreMascota = i %2 ==0 ? $"Fido{mascotasCount + i}" : $"Mishi{mascotasCount + i}";
+ var especie = especies[(i -1) % especies.Length];
+ var raza = razas[(i -1) % razas.Length];
+ var fechaNac = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-rnd.Next(1,15)).AddDays(-rnd.Next(0,365)));
+ var mascota = new Mascota
+ {
+ Nombre = nombreMascota,
+ Especie = especie,
+ Raza = raza,
+ FechaNacimiento = fechaNac
+ };
+ if (allClientesIds.Count >0)
+ {
+ mascota.ClienteId = allClientesIds[rnd.Next(allClientesIds.Count)];
+ }
+ else if (newClientes.Count >0)
+ {
+ mascota.Cliente = newClientes[rnd.Next(newClientes.Count)];
+ }
+ newMascotas.Add(mascota);
+ }
+ _db.Mascotas.AddRange(newMascotas);
+
+ //3) Veterinarios
+ var newVets = new List<Veterinario>(needVets);
+ for (int i =1; i <= needVets; i++)
+ {
+ var nombre = nombres[rnd.Next(nombres.Length)];
+ var apellido = apellidos[rnd.Next(apellidos.Length)];
+ var matricula = NextUnique(existingVetMatriculas, () => $"VET-{vetsCount + i:000}");
+ var email = NextUnique(existingVetEmails, () => $"{nombre.ToLower()}.{apellido.ToLower()}.{vetsCount + i}@example.com");
+ newVets.Add(new Veterinario
+ {
+ Nombre = nombre,
+ Apellido = apellido,
+ Matricula = matricula,
+ Email = email,
+ Telefono = $"555-11{(vetsCount + i):00}"
+ });
+ }
+ _db.Veterinarios.AddRange(newVets);
+
+ //4) Servicios (nombres únicos)
+ var newServicios = new List<Servicio>(needServicios);
+ for (int i =1; i <= needServicios; i++)
+ {
+ var n = serviciosCount + i;
+ var nombre = NextUnique(existingServicioNames, () => $"Servicio {n}");
+ newServicios.Add(new Servicio { Nombre = nombre, Descripcion = "Servicio adicional", CostoBase =10 + (n %50) });
+ }
+ _db.Servicios.AddRange(newServicios);
+
+ await _db.SaveChangesAsync(); // asegurar Ids para relaciones
+
+ //5) Consultas + detalles + totales
+ if (needConsultas >0)
+ {
+ var mascotaIds = await _db.Mascotas.Select(m => m.Id).ToListAsync();
+ var vetIds = await _db.Veterinarios.Select(v => v.Id).ToListAsync();
+ var srvList = await _db.Servicios.Select(s => new { s.Id, s.CostoBase }).ToListAsync();
+ if (mascotaIds.Count ==0 || vetIds.Count ==0 || srvList.Count ==0)
+ {
+ _logger.LogWarning("DataSeeder: no hay suficientes datos relacionados para crear Consultas.");
+ }
+ else
+ {
+ var newConsultas = new List<Consulta>(needConsultas);
+ var newDetalles = new List<DetalleConsulta>(needConsultas);
+ for (int i =1; i <= needConsultas; i++)
+ {
+ var consulta = new Consulta
+ {
+ Fecha = DateTime.UtcNow.AddDays(-(consultasCount + i)),
+ MascotaId = mascotaIds[rnd.Next(mascotaIds.Count)],
+ VeterinarioId = vetIds[rnd.Next(vetIds.Count)],
+ Observaciones = $"Consulta auto-seed {consultasCount + i}",
+ Total =0m
+ };
+ newConsultas.Add(consulta);
+ var srv = srvList[rnd.Next(srvList.Count)];
+ var det = new DetalleConsulta
+ {
+ Consulta = consulta,
+ ServicioId = srv.Id,
+ Cantidad =1,
+ PrecioUnitario = srv.CostoBase,
+ Subtotal = srv.CostoBase
+ };
+ newDetalles.Add(det);
+ consulta.Total = det.Subtotal;
+ }
+ _db.Consultas.AddRange(newConsultas);
+ _db.DetallesConsulta.AddRange(newDetalles);
+ await _db.SaveChangesAsync();
+ }
+ }
+
+ _logger.LogInformation("DataSeeder: seeding completado exitosamente.");
+ }
+ catch (Exception ex)
+ {
+ _logger.LogError(ex, "DataSeeder: error durante el seeding. Continuando sin interrumpir la aplicación.");
+ }
+ }
+
+ private async Task SeedIdentityAsync()
+ {
+ try
+ {
+ const string adminRole = "Admin";
+ const string userRole = "User";
+ const string adminEmail = "admin@petcare.local";
+ const string adminPassword = "P@ssw0rd!23";
+
+ if (!await _roleManager.RoleExistsAsync(adminRole))
+ {
+ await _roleManager.CreateAsync(new IdentityRole(adminRole));
+ }
+ if (!await _roleManager.RoleExistsAsync(userRole))
+ {
+ await _roleManager.CreateAsync(new IdentityRole(userRole));
+ }
+
+ var admin = await _userManager.FindByEmailAsync(adminEmail);
+ if (admin == null)
+ {
+ admin = new IdentityUser { UserName = adminEmail, Email = adminEmail, EmailConfirmed = true };
+ var createResult = await _userManager.CreateAsync(admin, adminPassword);
+ if (createResult.Succeeded)
+ {
+ await _userManager.AddToRoleAsync(admin, adminRole);
+ }
+ else
+ {
+ // Loguear errores de creación sin lanzar
+ foreach (var err in createResult.Errors)
+ {
+ // Evitar fallar por correo ya usado
+ if (!string.Equals(err.Code, "DuplicateEmail", StringComparison.OrdinalIgnoreCase))
+ _logger.LogWarning("SeedIdentity: {Code} - {Desc}", err.Code, err.Description);
+ }
+ }
+ }
+ }
+ catch (Exception ex)
+ {
+ _logger.LogError(ex, "SeedIdentity: error creando identidad inicial.");
+ }
+ }
+
+ // Eliminar solo Clientes (y sus dependencias: Mascotas y Consultas)
+ public async Task ClearClientesAsync()
+ {
+ await using var tx = await _db.Database.BeginTransactionAsync();
+ try
+ {
+ //1) Obtener mascotas afectadas (de todos los clientes)
+ var mascotaIds = await _db.Mascotas.Select(m => m.Id).ToListAsync();
+
+ //2) Borrar consultas de esas mascotas (cascadeará a DetallesConsulta)
+ if (mascotaIds.Count >0)
+ {
+ await _db.Consultas.Where(c => mascotaIds.Contains(c.MascotaId)).ExecuteDeleteAsync();
+ }
+
+ //3) Borrar mascotas de clientes
+ await _db.Mascotas.ExecuteDeleteAsync();
+
+ //4) Borrar clientes
+ await _db.Clientes.ExecuteDeleteAsync();
+
+ await tx.CommitAsync();
+ _logger.LogInformation("ClearClientes: clientes y dependencias eliminados correctamente.");
+ }
+ catch (Exception ex)
+ {
+ await tx.RollbackAsync();
+ _logger.LogError(ex, "ClearClientes: error al eliminar clientes.");
+ throw;
+ }
+ }
+
+ // Sembrar exactamente N registros únicos por entidad de dominio
+ public async Task SeedSampleAsync(int countPerEntity)
+ {
+ if (countPerEntity <=0) return;
+ try
+ {
+ // HashSets para evitar duplicados
+ var existingClienteEmails = new HashSet<string>(await _db.Clientes.Where(c => c.Email != null).Select(c => c.Email!).ToListAsync(), StringComparer.OrdinalIgnoreCase);
+ var existingVetMatriculas = new HashSet<string>(await _db.Veterinarios.Where(v => v.Matricula != null).Select(v => v.Matricula!).ToListAsync(), StringComparer.OrdinalIgnoreCase);
+ var existingVetEmails = new HashSet<string>(await _db.Veterinarios.Where(v => v.Email != null).Select(v => v.Email!).ToListAsync(), StringComparer.OrdinalIgnoreCase);
+ var existingServicioNames = new HashSet<string>(await _db.Servicios.Select(s => s.Nombre).ToListAsync(), StringComparer.OrdinalIgnoreCase);
+
+ string NextUnique(HashSet<string> set, Func<string> generator)
+ {
+ for (int i =0; i <10000; i++)
+ {
+ var value = generator();
+ if (!set.Contains(value)) { set.Add(value); return value; }
+ }
+ var guid = Guid.NewGuid().ToString("N");
+ var fb = generator() + "-" + guid;
+ set.Add(fb);
+ return fb;
+ }
+
+ var rnd = new Random();
+ string[] nombres = ["Ana","Luis","María","Juan","Sofía","Carla","Diego","Laura","Andrés","Marta","Pedro","Lucía","Valentina","Mateo","Camila"]; 
+ string[] apellidos = ["Pérez","Gómez","Fernández","Rodríguez","López","García","Suárez","Sosa","Paz","Díaz"]; 
+ string[] especies = ["Perro", "Gato", "Ave", "Conejo", "Tortuga"]; 
+ string[] razas = ["Labrador", "Siames", "Canario", "Mini Lop", "Oreada"]; 
+
+ // Clientes
+ var newClientes = new List<Cliente>(countPerEntity);
+ for (int i =1; i <= countPerEntity; i++)
+ {
+ var nombre = nombres[rnd.Next(nombres.Length)];
+ var apellido = apellidos[rnd.Next(apellidos.Length)];
+ var email = NextUnique(existingClienteEmails, () => $"{nombre.ToLower()}.{apellido.ToLower()}.{DateTime.UtcNow.Ticks + i}@example.com");
+ newClientes.Add(new Cliente
+ {
+ Nombre = nombre,
+ Apellido = apellido,
+ Email = email,
+ Telefono = $"555-{rnd.Next(1000,9999)}",
+ Direccion = $"Calle {rnd.Next(1,9999)}"
+ });
+ }
+ _db.Clientes.AddRange(newClientes);
+ await _db.SaveChangesAsync();
+ var clienteIds = await _db.Clientes.Select(c => c.Id).ToListAsync();
+
+ // Mascotas
+ var newMascotas = new List<Mascota>(countPerEntity);
+ for (int i =1; i <= countPerEntity; i++)
+ {
+ var nombreMascota = i %2 ==0 ? $"Fido{DateTime.UtcNow.Millisecond}{i}" : $"Mishi{DateTime.UtcNow.Millisecond}{i}";
+ newMascotas.Add(new Mascota
+ {
+ Nombre = nombreMascota,
+ Especie = especies[(i -1) % especies.Length],
+ Raza = razas[(i -1) % razas.Length],
+ FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-rnd.Next(1,15)).AddDays(-rnd.Next(0,365))),
+ ClienteId = clienteIds[rnd.Next(clienteIds.Count)]
+ });
+ }
+ _db.Mascotas.AddRange(newMascotas);
+ await _db.SaveChangesAsync();
+ var mascotaIds = await _db.Mascotas.Select(m => m.Id).ToListAsync();
+
+ // Veterinarios
+ var newVets = new List<Veterinario>(countPerEntity);
+ for (int i =1; i <= countPerEntity; i++)
+ {
+ var nombre = nombres[rnd.Next(nombres.Length)];
+ var apellido = apellidos[rnd.Next(apellidos.Length)];
+ var matricula = NextUnique(existingVetMatriculas, () => $"VET-{Guid.NewGuid().ToString("N").Substring(0,6).ToUpper()}");
+ var email = NextUnique(existingVetEmails, () => $"{nombre.ToLower()}.{apellido.ToLower()}.{DateTime.UtcNow.Ticks + i}@example.com");
+ newVets.Add(new Veterinario { Nombre = nombre, Apellido = apellido, Matricula = matricula, Email = email, Telefono = $"555-11{rnd.Next(10,99)}" });
+ }
+ _db.Veterinarios.AddRange(newVets);
+ await _db.SaveChangesAsync();
+ var vetIds = await _db.Veterinarios.Select(v => v.Id).ToListAsync();
+
+ // Servicios
+ var newServicios = new List<Servicio>(countPerEntity);
+ for (int i =1; i <= countPerEntity; i++)
+ {
+ var n = i + rnd.Next(1,10000);
+ var nombre = NextUnique(existingServicioNames, () => $"Servicio {n}");
+ newServicios.Add(new Servicio { Nombre = nombre, Descripcion = "Servicio generado", CostoBase = rnd.Next(10,200) });
+ }
+ _db.Servicios.AddRange(newServicios);
+ await _db.SaveChangesAsync();
+ var servicios = await _db.Servicios.Select(s => new { s.Id, s.CostoBase }).ToListAsync();
+
+ // Consultas + DetalleConsulta (1 detalle por consulta)
+ var newConsultas = new List<Consulta>(countPerEntity);
+ var newDetalles = new List<DetalleConsulta>(countPerEntity);
+ for (int i =1; i <= countPerEntity; i++)
+ {
+ var consulta = new Consulta
+ {
+ Fecha = DateTime.UtcNow.AddDays(-rnd.Next(0,30)),
+ MascotaId = mascotaIds[rnd.Next(mascotaIds.Count)],
+ VeterinarioId = vetIds[rnd.Next(vetIds.Count)],
+ Observaciones = $"Consulta muestra {i}",
+ Total =0m
+ };
+ newConsultas.Add(consulta);
+ var srv = servicios[rnd.Next(servicios.Count)];
+ var det = new DetalleConsulta
+ {
+ Consulta = consulta,
+ ServicioId = srv.Id,
+ Cantidad = rnd.Next(1,4),
+ PrecioUnitario = srv.CostoBase,
+ Subtotal = srv.CostoBase * rnd.Next(1,4)
+ };
+ consulta.Total = det.Subtotal;
+ newDetalles.Add(det);
+ }
+ _db.Consultas.AddRange(newConsultas);
+ _db.DetallesConsulta.AddRange(newDetalles);
+ await _db.SaveChangesAsync();
+
+ _logger.LogInformation("DataSeeder: SeedSampleAsync({Count}) completado.", countPerEntity);
+ }
+ catch (Exception ex)
+ {
+ _logger.LogError(ex, "DataSeeder: error en SeedSampleAsync.");
+ throw;
+ }
+ }
+
+ public async Task SeedSampleRealisticAsync(int countPerEntity)
+ {
+ if (countPerEntity <=0) return;
+ try
+ {
+ //1) Clientes (6)
+ var clientes = new List<Cliente>
+ {
+ new() { Nombre = "Ana", Apellido = "Pérez", Email = "ana.perez@example.com", Telefono = "555-1001", Direccion = "Av. Siempre Viva123" },
+ new() { Nombre = "Luis", Apellido = "Gómez", Email = "luis.gomez@example.com", Telefono = "555-1002", Direccion = "Calle San Martín450" },
+ new() { Nombre = "María", Apellido = "Fernández", Email = "maria.fernandez@example.com", Telefono = "555-1003", Direccion = "Belgrano785" },
+ new() { Nombre = "Juan", Apellido = "Rodríguez", Email = "juan.rodriguez@example.com", Telefono = "555-1004", Direccion = "Sarmiento220" },
+ new() { Nombre = "Carla", Apellido = "López", Email = "carla.lopez@example.com", Telefono = "555-1005", Direccion = "Mitre990" },
+ new() { Nombre = "Diego", Apellido = "García", Email = "diego.garcia@example.com", Telefono = "555-1006", Direccion = "Independencia150" }
+ };
+ _db.Clientes.AddRange(clientes);
+ await _db.SaveChangesAsync();
+
+ //2) Veterinarios (6)
+ var veterinarios = new List<Veterinario>
+ {
+ new() { Nombre = "Sofía", Apellido = "Rivas", Matricula = "VET-001", Email = "sofia.rivas@vet.local", Telefono = "555-2001" },
+ new() { Nombre = "Matías", Apellido = "Suárez", Matricula = "VET-002", Email = "matias.suarez@vet.local", Telefono = "555-2002" },
+ new() { Nombre = "Laura", Apellido = "Silva", Matricula = "VET-003", Email = "laura.silva@vet.local", Telefono = "555-2003" },
+ new() { Nombre = "Andrés", Apellido = "Paz", Matricula = "VET-004", Email = "andres.paz@vet.local", Telefono = "555-2004" },
+ new() { Nombre = "Marta", Apellido = "Sosa", Matricula = "VET-005", Email = "marta.sosa@vet.local", Telefono = "555-2005" },
+ new() { Nombre = "Pedro", Apellido = "Díaz", Matricula = "VET-006", Email = "pedro.diaz@vet.local", Telefono = "555-2006" }
+ };
+ _db.Veterinarios.AddRange(veterinarios);
+ await _db.SaveChangesAsync();
+
+ //3) Servicios (6)
+ var servicios = new List<Servicio>
+ {
+ new() { Nombre = "Consulta general", Descripcion = "Evaluación clínica", CostoBase =25m },
+ new() { Nombre = "Vacunación antirrábica", Descripcion = "Dosis anual", CostoBase =18m },
+ new() { Nombre = "Desparasitación", Descripcion = "Interna y externa", CostoBase =15m },
+ new() { Nombre = "Corte de uñas", Descripcion = "Servicio estético", CostoBase =8m },
+ new() { Nombre = "Baño sanitario", Descripcion = "Higiene y tratamiento", CostoBase =20m },
+ new() { Nombre = "Limpieza dental", Descripcion = "Profilaxis dental", CostoBase =40m }
+ };
+ _db.Servicios.AddRange(servicios);
+ await _db.SaveChangesAsync();
+
+ //4) Mascotas (6)
+ var mascotas = new List<Mascota>
+ {
+ new() { Nombre = "Fido", Especie = "Perro", Raza = "Labrador", FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-4)), ClienteId = clientes[0].Id },
+ new() { Nombre = "Mishi", Especie = "Gato", Raza = "Siames", FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)), ClienteId = clientes[1].Id },
+ new() { Nombre = "Rocky", Especie = "Perro", Raza = "Bulldog", FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-3)), ClienteId = clientes[2].Id },
+ new() { Nombre = "Luna", Especie = "Gato", Raza = "Persa", FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-1)), ClienteId = clientes[3].Id },
+ new() { Nombre = "Toby", Especie = "Perro", Raza = "Caniche", FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-5)), ClienteId = clientes[4].Id },
+ new() { Nombre = "Nala", Especie = "Gato", Raza = "Mestizo", FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-6)), ClienteId = clientes[5].Id }
+ };
+ _db.Mascotas.AddRange(mascotas);
+ await _db.SaveChangesAsync();
+
+ //5) Consultas (6) + DetalleConsulta (1 por consulta)
+ for (int i =0; i < Math.Min(countPerEntity,6); i++)
+ {
+ var consulta = new Consulta
+ {
+ Fecha = DateTime.UtcNow.AddDays(-i),
+ MascotaId = mascotas[i % mascotas.Count].Id,
+ VeterinarioId = veterinarios[i % veterinarios.Count].Id,
+ Observaciones = "Control de rutina",
+ Total =0m
+ };
+ _db.Consultas.Add(consulta);
+ await _db.SaveChangesAsync();
+ var srv = servicios[i % servicios.Count];
+ var det = new DetalleConsulta
+ {
+ ConsultaId = consulta.Id,
+ ServicioId = srv.Id,
+ Cantidad =1,
+ PrecioUnitario = srv.CostoBase,
+ Subtotal = srv.CostoBase
+ };
+ _db.DetallesConsulta.Add(det);
+ consulta.Total = det.Subtotal;
+ await _db.SaveChangesAsync();
+ }
+
+ _logger.LogInformation("DataSeeder: SeedSampleRealisticAsync({Count}) completado.", countPerEntity);
+ }
+ catch (Exception ex)
+ {
+ _logger.LogError(ex, "DataSeeder: error en SeedSampleRealisticAsync.");
+ throw;
+ }
+ }
+}

@@ -1,0 +1,14 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace PetCareService.Web.DTOs;
+
+public class ServicioDto
+{
+ public int Id { get; set; }
+ [Display(Name = "Nombre")]
+ public string Nombre { get; set; } = string.Empty;
+ [Display(Name = "Descripción")]
+ public string? Descripcion { get; set; }
+ [Display(Name = "Costo base")]
+ public decimal CostoBase { get; set; }
+}

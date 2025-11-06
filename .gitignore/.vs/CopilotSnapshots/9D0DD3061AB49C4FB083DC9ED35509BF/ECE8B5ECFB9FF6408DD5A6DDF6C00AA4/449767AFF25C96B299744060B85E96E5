@@ -1,0 +1,58 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore; // needed for ExecuteSqlRawAsync
+using PetCareService.Infrastructure.Data;
+using PetCareService.Infrastructure.Seeding;
+
+namespace PetCareService.Web.Pages.Admin;
+
+[Authorize(Roles = "Admin")]
+public class ResetModel : PageModel
+{
+ private readonly PetCareDbContext _db;
+ private readonly DataSeeder _seeder;
+
+ public ResetModel(PetCareDbContext db, DataSeeder seeder)
+ {
+ _db = db;
+ _seeder = seeder;
+ }
+
+ public void OnGet()
+ {
+ }
+
+ public async Task<IActionResult> OnPost()
+ {
+ // Borrado masivo respetando FKs (cascada aplicada en Consultas <- Mascotas y Consultas <- Veterinarios)
+ // Orden inverso por seguridad cuando no hay cascada: Detalles -> Consultas -> Mascotas/Clientes -> Servicios/Veterinarios
+ await using var tx = await _db.Database.BeginTransactionAsync();
+ try
+ {
+ // Detalles de consultas primero
+ await _db.Database.ExecuteSqlRawAsync("DELETE FROM [DetallesConsulta]");
+ // Consultas
+ await _db.Database.ExecuteSqlRawAsync("DELETE FROM [Consultas]");
+ // Mascotas y Clientes
+ await _db.Database.ExecuteSqlRawAsync("DELETE FROM [Mascotas]");
+ await _db.Database.ExecuteSqlRawAsync("DELETE FROM [Clientes]");
+ // Servicios y Veterinarios
+ await _db.Database.ExecuteSqlRawAsync("DELETE FROM [Servicios]");
+ await _db.Database.ExecuteSqlRawAsync("DELETE FROM [Veterinarios]");
+
+ await tx.CommitAsync();
+ TempData["ResetMessage"] = "Datos de negocio borrados correctamente.";
+ }
+ catch
+ {
+ await tx.RollbackAsync();
+ throw;
+ }
+
+ await _seeder.SeedSampleAsync(10); // insertar10 registros por entidad
+ TempData["ResetMessage"] = "Datos reiniciados e insertados10 registros por entidad.";
+
+ return RedirectToPage();
+ }
+}

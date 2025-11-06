@@ -1,0 +1,94 @@
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+
+namespace PetCareService.Infrastructure.Data;
+
+public class PetCareDbContext : IdentityDbContext
+{
+ public PetCareDbContext(DbContextOptions<PetCareDbContext> options) : base(options) {}
+
+ public DbSet<Cliente> Clientes => Set<Cliente>();
+ public DbSet<Mascota> Mascotas => Set<Mascota>();
+ public DbSet<Veterinario> Veterinarios => Set<Veterinario>();
+ public DbSet<Servicio> Servicios => Set<Servicio>();
+ public DbSet<Consulta> Consultas => Set<Consulta>();
+ public DbSet<DetalleConsulta> DetallesConsulta => Set<DetalleConsulta>();
+
+ protected override void OnModelCreating(ModelBuilder modelBuilder)
+ {
+ base.OnModelCreating(modelBuilder);
+
+ modelBuilder.Entity<Cliente>(e =>
+ {
+ e.Property(p => p.Nombre).HasMaxLength(100).IsRequired();
+ e.Property(p => p.Apellido).HasMaxLength(150).IsRequired();
+ e.Property(p => p.Direccion).HasMaxLength(200);
+ e.Property(p => p.Telefono).HasMaxLength(20);
+ e.Property(p => p.Email).HasMaxLength(150);
+
+ e.HasMany(p => p.Mascotas)
+ .WithOne(m => m.Cliente)
+ .HasForeignKey(m => m.ClienteId)
+ .OnDelete(DeleteBehavior.Cascade);
+ });
+
+ modelBuilder.Entity<Mascota>(e =>
+ {
+ e.Property(p => p.Nombre).HasMaxLength(100).IsRequired();
+ e.Property(p => p.Especie).HasMaxLength(50).IsRequired();
+ e.Property(p => p.Raza).HasMaxLength(50);
+ e.Property(p => p.FechaNacimiento);
+
+ e.HasMany(p => p.Consultas)
+ .WithOne(c => c.Mascota)
+ .HasForeignKey(c => c.MascotaId)
+ .OnDelete(DeleteBehavior.Cascade);
+ });
+
+ modelBuilder.Entity<Veterinario>(e =>
+ {
+ e.Property(p => p.Nombre).HasMaxLength(120).IsRequired();
+ e.Property(p => p.Apellido).HasMaxLength(150).IsRequired();
+ e.Property(p => p.Matricula).HasMaxLength(50);
+ e.Property(p => p.Telefono).HasMaxLength(20);
+ e.Property(p => p.Email).HasMaxLength(150);
+
+ e.HasMany(p => p.Consultas)
+ .WithOne(c => c.Veterinario)
+ .HasForeignKey(c => c.VeterinarioId)
+ .OnDelete(DeleteBehavior.SetNull); // conserva consultas si se borra el veterinario
+ });
+
+ modelBuilder.Entity<Servicio>(e =>
+ {
+ e.Property(p => p.Nombre).HasMaxLength(150).IsRequired();
+ e.Property(p => p.Descripcion).HasMaxLength(300);
+ e.Property(p => p.CostoBase).HasPrecision(18,2);
+ });
+
+ modelBuilder.Entity<Consulta>(e =>
+ {
+ e.Property(p => p.Observaciones).HasMaxLength(500);
+ e.Property(p => p.Total).HasPrecision(18,2);
+ e.Property(p => p.Fecha).IsRequired();
+
+ e.HasMany(p => p.Detalles)
+ .WithOne(d => d.Consulta)
+ .HasForeignKey(d => d.ConsultaId)
+ .OnDelete(DeleteBehavior.Cascade);
+ });
+
+ modelBuilder.Entity<DetalleConsulta>(e =>
+ {
+ e.Property(p => p.Cantidad).IsRequired();
+ e.Property(p => p.PrecioUnitario).HasPrecision(18,2);
+ e.Property(p => p.Subtotal).HasPrecision(18,2);
+
+ e.HasOne(d => d.Servicio)
+ .WithMany(s => s.Detalles)
+ .HasForeignKey(d => d.ServicioId)
+ .OnDelete(DeleteBehavior.Cascade); // permitir borrar Servicio y eliminar detalles asociados
+ });
+ }
+}

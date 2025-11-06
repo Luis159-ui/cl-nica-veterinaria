@@ -1,0 +1,185 @@
+﻿@page
+@model PetCareService.Web.Pages.Consultas.IndexModel
+@{
+ ViewData["Title"] = "Consultas";
+}
+<h1 class="mb-3">Consultas</h1>
+@if (TempData["Success"] is string ok && !string.IsNullOrWhiteSpace(ok))
+{
+ <div class="alert alert-success">@ok</div>
+}
+<form method="get" class="row gy-2 gx-2 align-items-end mb-3">
+ <div class="col-md-3">
+ <label class="form-label">Texto</label>
+ <input name="Q" value="@Model.Q" class="form-control" placeholder="Mascota, vet u observación" />
+ </div>
+ <div class="col-md-2">
+ <label class="form-label">Desde</label>
+ <input type="date" name="Desde" value="@(Model.Desde?.ToString("yyyy-MM-dd"))" class="form-control" />
+ </div>
+ <div class="col-md-2">
+ <label class="form-label">Hasta</label>
+ <input type="date" name="Hasta" value="@(Model.Hasta?.ToString("yyyy-MM-dd"))" class="form-control" />
+ </div>
+ <div class="col-md-2">
+ <label class="form-label">Veterinario</label>
+ <select name="VeterinarioId" class="form-select">
+ <option value="">Todos</option>
+ @foreach (var v in Model.VeterinariosOptions) {
+ if (Model.VeterinarioId?.ToString() == v.Value) {
+ <option value="@v.Value" selected>@v.Text</option>
+ } else {
+ <option value="@v.Value">@v.Text</option>
+ }
+ }
+ </select>
+ </div>
+ <div class="col-md-2">
+ <label class="form-label">Mascota</label>
+ <select name="MascotaId" class="form-select">
+ <option value="">Todas</option>
+ @foreach (var m in Model.MascotasOptions) {
+ if (Model.MascotaId?.ToString() == m.Value) {
+ <option value="@m.Value" selected>@m.Text</option>
+ } else {
+ <option value="@m.Value">@m.Text</option>
+ }
+ }
+ </select>
+ </div>
+ <div class="col-md-1 d-grid">
+ <button class="btn btn-outline-secondary" type="submit">Filtrar</button>
+ </div>
+ <div class="col-md-2">
+ <label class="form-label">Servicio</label>
+ <select name="ServicioId" class="form-select">
+ <option value="">Todos</option>
+ @foreach (var s in Model.ServiciosOptions) {
+ if (Model.ServicioId?.ToString() == s.Value) {
+ <option value="@s.Value" selected>@s.Text</option>
+ } else {
+ <option value="@s.Value">@s.Text</option>
+ }
+ }
+ </select>
+ </div>
+ <div class="col-md-2 d-grid ms-auto">
+ <a asp-page="Create" class="btn btn-primary">Nueva consulta</a>
+ </div>
+</form>
+
+<form method="post" asp-page-handler="BulkDelete" onsubmit="return confirm('¿Eliminar las consultas seleccionadas?');">
+ <div class="d-flex justify-content-between align-items-center mb-2 d-none" id="bulk-actions">
+ <div class="d-flex gap-2">
+ <button class="btn btn-danger btn-sm" type="submit"><i class="bi bi-trash"></i> Eliminar seleccionadas</button>
+ <button class="btn btn-outline-secondary btn-sm" type="button" id="btn-cancel-select">Cancelar</button>
+ </div>
+ </div>
+ <div class="d-flex justify-content-end mb-2">
+ <button type="button" id="btn-enter-select" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Eliminar...</button>
+ </div>
+ <table class="table table-striped align-middle">
+ <thead>
+ <tr>
+ <th style="width:32px" id="col-select" class="d-none"><input type="checkbox" id="chk-all" /></th>
+ <th>Fecha</th>
+ <th>Mascota</th>
+ <th>Veterinario</th>
+ <th class="text-end">Total</th>
+ <th class="text-end" style="width:160px">Acciones</th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var c in Model.Consultas)
+ {
+ var detId = $"det-{c.Id}";
+ <tr>
+ <td class="select-cell d-none"><input type="checkbox" name="SelectedIds" value="@c.Id" class="chk-row" /></td>
+ <td>@c.Fecha.ToLocalTime().ToString("g")</td>
+ <td>@c.Mascota?.Nombre</td>
+ <td>@c.Veterinario?.Nombre @c.Veterinario?.Apellido</td>
+ <td class="text-end">@c.Total.ToString("C")</td>
+ <td class="text-end">
+ <a class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" href="#@detId" role="button" aria-expanded="false" aria-controls="@detId">Detalle</a>
+ <a asp-page="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary ms-1">Editar</a>
+ </td>
+ </tr>
+ <tr class="collapse" id="@detId">
+ <td colspan="6">
+ @if (c.Detalles != null && c.Detalles.Count >0)
+ {
+ <div class="table-responsive">
+ <table class="table table-sm mb-0">
+ <thead>
+ <tr>
+ <th>Servicio</th>
+ <th class="text-end">Precio</th>
+ <th class="text-end">Cantidad</th>
+ <th class="text-end">Subtotal</th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var d in c.Detalles)
+ {
+ <tr>
+ <td>@d.Servicio?.Nombre</td>
+ <td class="text-end">@d.PrecioUnitario.ToString("C")</td>
+ <td class="text-end">@d.Cantidad</td>
+ <td class="text-end">@d.Subtotal.ToString("C")</td>
+ </tr>
+ }
+ </tbody>
+ </table>
+ </div>
+ }
+ else
+ {
+ <div class="text-muted">Sin detalles.</div>
+ }
+ </td>
+ </tr>
+ }
+ </tbody>
+ </table>
+</form>
+@{
+ var route = new Dictionary<string, string?>
+ {
+ ["Q"] = Model.Q,
+ ["Desde"] = Model.Desde?.ToString("yyyy-MM-dd"),
+ ["Hasta"] = Model.Hasta?.ToString("yyyy-MM-dd"),
+ ["VeterinarioId"] = Model.VeterinarioId?.ToString(),
+ ["MascotaId"] = Model.MascotaId?.ToString(),
+ ["ServicioId"] = Model.ServicioId?.ToString(),
+ ["handler"] = null
+ };
+}
+<partial name="Shared/_Pagination" model="@(new PaginationModel { Page = Model.PageNumber, TotalPages = Model.TotalPages, TotalCount = Model.TotalCount, PageSize =10, RouteValues = route })" />
+@section Scripts{
+ <script>
+ (function(){
+ const chkAll = document.getElementById('chk-all');
+ const rowChecks = () => document.querySelectorAll('.chk-row');
+ const colSelect = document.getElementById('col-select');
+ const bulk = document.getElementById('bulk-actions');
+ const btnEnter = document.getElementById('btn-enter-select');
+ const btnCancel = document.getElementById('btn-cancel-select');
+ const selectCells = () => document.querySelectorAll('.select-cell');
+
+ function setSelectMode(on){
+ if(!colSelect || !bulk) return;
+ colSelect.classList.toggle('d-none', !on);
+ bulk.classList.toggle('d-none', !on);
+ selectCells().forEach(td=> td.classList.toggle('d-none', !on));
+ if(!on){
+ if (chkAll) chkAll.checked = false;
+ rowChecks().forEach(r=> r.checked = false);
+ }
+ }
+
+ chkAll?.addEventListener('change', function(){ rowChecks().forEach(r=> r.checked = chkAll.checked); });
+ btnEnter?.addEventListener('click', function(){ setSelectMode(true); });
+ btnCancel?.addEventListener('click', function(){ setSelectMode(false); });
+ })();
+ </script>
+}

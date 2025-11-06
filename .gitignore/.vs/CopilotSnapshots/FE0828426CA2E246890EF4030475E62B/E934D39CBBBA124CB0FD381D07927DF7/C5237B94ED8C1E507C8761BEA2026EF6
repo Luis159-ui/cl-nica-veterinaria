@@ -1,0 +1,31 @@
+﻿@page
+@model PetCareService.Web.Pages.Consultas.IndexModel
+@{
+ ViewData["Title"] = "Consultas";
+}
+<h1 class="mb-3">Consultas</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <form method="get" class="d-flex" role="search">
+ <input name="q" value="@Model.Q" class="form-control me-2" placeholder="Buscar por mascota o veterinario" />
+ <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+ </form>
+ <a asp-page="Create" class="btn btn-primary">Nueva consulta</a>
+</div>
+<table class="table table-striped align-middle">
+ <thead><tr><th>Fecha</th><th>Mascota</th><th>Veterinario</th><th class="text-end">Total</th><th></th></tr></thead>
+ <tbody>
+ @foreach (var c in Model.Consultas)
+ {
+ <tr>
+ <td>@c.Fecha.ToLocalTime().ToString("g")</td>
+ <td>@c.Mascota?.Nombre</td>
+ <td>@c.Veterinario?.Nombre @c.Veterinario?.Apellido</td>
+ <td class="text-end">@c.Total.ToString("C")</td>
+ <td class="text-end">
+ <a asp-page="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+ <a asp-page="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
+ </td>
+ </tr>
+ }
+ </tbody>
+</table>

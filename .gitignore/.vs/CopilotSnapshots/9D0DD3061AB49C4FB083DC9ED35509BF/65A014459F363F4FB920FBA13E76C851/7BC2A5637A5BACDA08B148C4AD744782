@@ -1,0 +1,39 @@
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Domain.Repositories;
+
+namespace PetCareService.Web.Pages.Servicios;
+
+public class IndexModel(IUnitOfWork uow) : PageModel
+{
+ public List<Servicio> Servicios { get; set; } = [];
+ public string? Q { get; set; }
+
+ // Paginación
+ [Microsoft.AspNetCore.Mvc.BindProperty(SupportsGet = true)] public int PageNumber { get; set; } =1;
+ public int TotalPages { get; set; }
+ public int TotalCount { get; set; }
+ private const int PageSize =10;
+
+ public async Task OnGetAsync(string? q)
+ {
+ Q = q;
+ var query = uow.ServiciosQueryable;
+ if (!string.IsNullOrWhiteSpace(q))
+ {
+ query = query.Where(s => EF.Functions.Like(s.Nombre, $"%{q}%"));
+ }
+
+ TotalCount = await query.CountAsync();
+ TotalPages = (int)Math.Ceiling(TotalCount / (double)PageSize);
+ if (PageNumber <1) PageNumber =1;
+ if (TotalPages >0 && PageNumber > TotalPages) PageNumber = TotalPages;
+
+ Servicios = await query
+ .OrderBy(s => s.Nombre)
+ .Skip((PageNumber -1) * PageSize)
+ .Take(PageSize)
+ .ToListAsync();
+ }
+}

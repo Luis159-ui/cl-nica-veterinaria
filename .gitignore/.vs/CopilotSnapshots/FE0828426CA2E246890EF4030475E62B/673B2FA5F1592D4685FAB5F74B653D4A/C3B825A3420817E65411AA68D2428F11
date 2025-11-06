@@ -1,0 +1,42 @@
+﻿@page "{id:int}"
+@model PetCareService.Web.Pages.Consultas.EditModel
+@{
+ ViewData["Title"] = "Editar Consulta";
+}
+<h1>Editar consulta</h1>
+<hr />
+<form method="post" class="row g-3">
+ <input type="hidden" asp-for="Input.Id" />
+ <div class="col-md-4">
+ <label asp-for="Input.MascotaId" class="form-label"></label>
+ <select asp-for="Input.MascotaId" asp-items="Model.MascotasOptions" class="form-select"></select>
+ <span asp-validation-for="Input.MascotaId" class="text-danger"></span>
+ </div>
+ <div class="col-md-4">
+ <label asp-for="Input.VeterinarioId" class="form-label"></label>
+ <select asp-for="Input.VeterinarioId" asp-items="Model.VeterinariosOptions" class="form-select"></select>
+ <span asp-validation-for="Input.VeterinarioId" class="text-danger"></span>
+ </div>
+ <div class="col-md-4">
+ <label asp-for="Input.Fecha" class="form-label"></label>
+ <input asp-for="Input.Fecha" class="form-control" />
+ <span asp-validation-for="Input.Fecha" class="text-danger"></span>
+ </div>
+ <div class="col-12">
+ <label asp-for="Input.Observaciones" class="form-label"></label>
+ <textarea asp-for="Input.Observaciones" class="form-control" rows="3"></textarea>
+ <span asp-validation-for="Input.Observaciones" class="text-danger"></span>
+ </div>
+ <div class="col-md-3 ms-auto">
+ <label asp-for="Input.Total" class="form-label"></label>
+ <input asp-for="Input.Total" class="form-control text-end" />
+ <span asp-validation-for="Input.Total" class="text-danger"></span>
+ </div>
+ <div class="col-12">
+ <button type="submit" class="btn btn-primary">Guardar</button>
+ <a asp-page="Index" class="btn btn-secondary ms-2">Cancelar</a>
+ </div>
+</form>
+@section Scripts{
+ <partial name="_ValidationScriptsPartial" />
+}

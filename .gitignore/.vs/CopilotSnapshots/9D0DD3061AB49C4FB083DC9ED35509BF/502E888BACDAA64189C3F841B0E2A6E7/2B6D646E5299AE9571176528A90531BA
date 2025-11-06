@@ -1,0 +1,50 @@
+﻿@page
+@model PetCareService.Web.Pages.Mascotas.CreateModel
+@{
+ ViewData["Title"] = "Nueva Mascota";
+}
+<h1>Nueva mascota</h1>
+@if (!ViewContext.ViewData.ModelState.IsValid && ViewContext.ViewData.ModelState[string.Empty]?.Errors?.Count >0)
+{
+ <div class="alert alert-danger">@ViewContext.ViewData.ModelState[string.Empty].Errors[0].ErrorMessage</div>
+}
+<hr />
+<form method="post" class="row g-3">
+ @Html.AntiForgeryToken()
+ <div class="col-md-6">
+ <label asp-for="Input.Nombre" class="form-label"></label>
+ <input asp-for="Input.Nombre" class="form-control" required />
+ <span asp-validation-for="Input.Nombre" class="text-danger"></span>
+ </div>
+ <div class="col-md-6">
+ <label asp-for="Input.Especie" class="form-label"></label>
+ <select asp-for="Input.Especie" asp-items="Model.EspeciesOptions" class="form-select" required></select>
+ <span asp-validation-for="Input.Especie" class="text-danger"></span>
+ </div>
+ <div class="col-md-6">
+ <label asp-for="Input.Raza" class="form-label"></label>
+ <input asp-for="Input.Raza" class="form-control" />
+ <span asp-validation-for="Input.Raza" class="text-danger"></span>
+ </div>
+ <div class="col-md-3">
+ <label class="form-label">Fecha de nacimiento</label>
+ <input asp-for="FechaNacimientoInput" type="date" class="form-control" />
+ <span asp-validation-for="FechaNacimientoInput" class="text-danger"></span>
+ </div>
+ <div class="col-md-3">
+ <label asp-for="Input.ClienteId" class="form-label"></label>
+ <select asp-for="Input.ClienteId" asp-items="Model.ClientesOptions" class="form-select" required></select>
+ <span asp-validation-for="Input.ClienteId" class="text-danger"></span>
+ </div>
+ <div class="col-12">
+ <button type="submit" class="btn btn-primary" @(Model.CanCreate ? null : @"disabled")>Guardar</button>
+ <a asp-page="Index" class="btn btn-secondary ms-2">Cancelar</a>
+ </div>
+</form>
+@if (!Model.CanCreate)
+{
+ <div class="alert alert-warning mt-3">No hay clientes disponibles. Crea un cliente primero.</div>
+}
+@section Scripts{
+ <partial name="_ValidationScriptsPartial" />
+}

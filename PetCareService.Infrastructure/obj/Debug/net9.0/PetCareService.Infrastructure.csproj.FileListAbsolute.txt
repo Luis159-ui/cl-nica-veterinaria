@@ -1,0 +1,17 @@
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\bin\Debug\net9.0\PetCareService.Infrastructure.deps.json
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\bin\Debug\net9.0\PetCareService.Infrastructure.dll
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\bin\Debug\net9.0\PetCareService.Infrastructure.pdb
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\bin\Debug\net9.0\PetCareService.Domain.dll
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\bin\Debug\net9.0\PetCareService.Domain.pdb
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\PetCareService.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\PetCareService.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\PetCareService.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\PetCareService.Infrastructure.AssemblyInfo.cs
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\PetCareService.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\PetCareS.F147A2BA.Up2Date
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\PetCareService.Infrastructure.dll
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\refint\PetCareService.Infrastructure.dll
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\PetCareService.Infrastructure.pdb
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\ref\PetCareService.Infrastructure.dll
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\bin\Debug\net9.0\PetCareService.Infrastructure.runtimeconfig.json
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Infrastructure\obj\Debug\net9.0\PetCareService.Infrastructure.genruntimeconfig.cache

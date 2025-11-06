@@ -1,0 +1,22 @@
+@page "{id:int}"
+@model PetCareService.Web.Pages.Clientes.DeleteModel
+@{
+ ViewData["Title"] = "Eliminar Cliente";
+}
+<h1>Eliminar</h1>
+<div class="alert alert-warning">¿Confirmas que deseas eliminar este cliente?</div>
+<dl class="row">
+ <dt class="col-sm-3">Nombre</dt>
+ <dd class="col-sm-9">@Model.Entity?.Nombre @Model.Entity?.Apellido</dd>
+ <dt class="col-sm-3">Email</dt>
+ <dd class="col-sm-9">@Model.Entity?.Email</dd>
+ <dt class="col-sm-3">Dependencias</dt>
+ <dd class="col-sm-9">
+ Se eliminarán @Model.MascotasCount mascotas y @Model.ConsultasCount consultas asociadas.
+ </dd>
+</dl>
+<form method="post" onsubmit="return confirm('Esta acción eliminará también sus mascotas y consultas asociadas. ¿Continuar?');">
+ <input type="hidden" asp-for="Id" />
+ <button class="btn btn-danger" type="submit">Eliminar</button>
+ <a asp-page="Index" class="btn btn-secondary ms-2">Cancelar</a>
+</form>

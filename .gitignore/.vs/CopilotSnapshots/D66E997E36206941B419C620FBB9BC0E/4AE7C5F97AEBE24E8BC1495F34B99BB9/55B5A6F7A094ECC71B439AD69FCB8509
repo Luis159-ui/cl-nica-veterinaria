@@ -1,0 +1,20 @@
+﻿@model PetCareService.Web.Models.PaginationModel
+@if (Model.TotalPages >1)
+{
+ <nav>
+ <ul class="pagination">
+ <li class="page-item @(Model.Page<=1?"disabled":"")">
+ <a class="page-link" href="@Url.Page(null, new { page = Model.Page -1 })">Anterior</a>
+ </li>
+ @for (int p =1; p <= Model.TotalPages; p++)
+ {
+ <li class="page-item @(Model.Page==p?"active":"")">
+ <a class="page-link" href="@Url.Page(null, new { page = p })">@p</a>
+ </li>
+ }
+ <li class="page-item @(Model.Page>=Model.TotalPages?"disabled":"")">
+ <a class="page-link" href="@Url.Page(null, new { page = Model.Page +1 })">Siguiente</a>
+ </li>
+ </ul>
+ </nav>
+}

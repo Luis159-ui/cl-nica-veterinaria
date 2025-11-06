@@ -1,0 +1,39 @@
+﻿@page
+@model PetCareService.Web.Pages.Mascotas.IndexModel
+@{
+ ViewData["Title"] = "Mascotas";
+}
+<h1 class="mb-3">Mascotas</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <form method="get" class="d-flex" role="search">
+ <input name="q" value="@Model.Q" class="form-control me-2" placeholder="Buscar por nombre o especie" />
+ <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+ </form>
+ <a asp-page="Create" class="btn btn-primary">Nueva mascota</a>
+</div>
+<table class="table table-striped align-middle">
+ <thead>
+ <tr>
+ <th>Nombre</th>
+ <th>Especie</th>
+ <th>Raza</th>
+ <th>Cliente</th>
+ <th></th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var m in Model.Mascotas)
+ {
+ <tr>
+ <td>@m.Nombre</td>
+ <td>@m.Especie</td>
+ <td>@m.Raza</td>
+ <td>@m.Cliente?.Nombre @m.Cliente?.Apellido</td>
+ <td class="text-end">
+ <a asp-page="Edit" asp-route-id="@m.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+ <a asp-page="Delete" asp-route-id="@m.Id" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
+ </td>
+ </tr>
+ }
+ </tbody>
+</table>

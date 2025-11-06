@@ -1,0 +1,23 @@
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Domain.Repositories;
+
+namespace PetCareService.Web.Pages.Mascotas;
+
+public class IndexModel(IUnitOfWork uow) : PageModel
+{
+ public List<Mascota> Mascotas { get; set; } = [];
+ public string? Q { get; set; }
+
+ public async Task OnGetAsync(string? q)
+ {
+ Q = q;
+ var query = uow.MascotasQueryable.Include(m => m.Cliente).AsQueryable();
+ if (!string.IsNullOrWhiteSpace(q))
+ {
+ query = query.Where(m => EF.Functions.Like(m.Nombre, $"%{q}%") || EF.Functions.Like(m.Especie, $"%{q}%"));
+ }
+ Mascotas = await query.OrderBy(m => m.Nombre).Take(200).ToListAsync();
+ }
+}

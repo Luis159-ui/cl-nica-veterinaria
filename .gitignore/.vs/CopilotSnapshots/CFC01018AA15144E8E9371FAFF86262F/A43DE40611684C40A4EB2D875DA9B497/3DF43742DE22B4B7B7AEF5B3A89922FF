@@ -1,0 +1,13 @@
+﻿@page
+@model LogoutModel
+@{
+ ViewData["Title"] = "Cerrar sesión";
+}
+<div class="container mt-5" style="max-width:480px;">
+ <h2 class="mb-3">@ViewData["Title"]</h2>
+ <form method="post">
+ <p>¿Desea cerrar la sesión actual?</p>
+ <button type="submit" class="btn btn-danger">Cerrar sesión</button>
+ <a class="btn btn-secondary" href="/">Cancelar</a>
+ </form>
+</div>

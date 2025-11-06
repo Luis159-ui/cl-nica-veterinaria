@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>@ViewData["Title"] - PetCare</title>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+ integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+ crossorigin="anonymous">
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+ <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+ <link rel="stylesheet" href="~/PetCareService.Web.styles.css" asp-append-version="true" />
+ @RenderSection("Styles", required: false)
+</head>
+
+<body>
+ @{
+ var currentPage = (ViewContext.RouteData.Values["page"] as string) ?? string.Empty;
+ bool IsSection(string prefix) => currentPage.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+ string ActiveClass(string prefix) => IsSection(prefix) ? "active" : string.Empty;
+ var catalogoActive = IsSection("/Clientes") || IsSection("/Mascotas") || IsSection("/Veterinarios") || IsSection("/Servicios");
+ }
+ <header>
+ <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+ <div class="container-fluid">
+ <!-- Botón para abrir el menú lateral -->
+ <button class="btn btn-outline-light me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideMenu" aria-controls="sideMenu">
+ <i class="bi bi-list"></i>
+ </button>
+
+ <a class="navbar-brand fw-bold" asp-page="/Dashboard/Index"><i
+ class="bi bi-heart-pulse me-1"></i>PetCare</a>
+ <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+ aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+ <span class="navbar-toggler-icon"></span>
+ </button>
+ <div class="collapse navbar-collapse" id="mainNav">
+ <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+ <li class="nav-item"><a class="nav-link @ActiveClass("/Dashboard")" asp-page="/Dashboard/Index"><i
+ class="bi bi-speedometer2 me-1"></i>Panel</a></li>
+ <li class="nav-item dropdown">
+ <a class="nav-link dropdown-toggle @(catalogoActive ? "active" : "")" href="#" id="menuCatalogo" role="button"
+ data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
+ <ul class="dropdown-menu">
+ <li><a class="dropdown-item @ActiveClass("/Clientes")" asp-page="/Clientes/Index">Clientes</a></li>
+ <li><a class="dropdown-item @ActiveClass("/Mascotas")" asp-page="/Mascotas/Index">Mascotas</a></li>
+ <li><a class="dropdown-item @ActiveClass("/Veterinarios")" asp-page="/Veterinarios/Index">Veterinarios</a></li>
+ <li><a class="dropdown-item @ActiveClass("/Servicios")" asp-page="/Servicios/Index">Servicios</a></li>
+ </ul>
+ </li>
+ <li class="nav-item"><a class="nav-link @ActiveClass("/Consultas")" asp-page="/Consultas/Index">Consultas</a></li>
+ </ul>
+ <partial name="_LoginPartial" />
+ </div>
+ </div>
+ </nav>
+ </header>
+
+ <!-- Offcanvas: menú lateral deslizante desde la izquierda -->
+ <div class="offcanvas offcanvas-start" tabindex="-1" id="sideMenu" aria-labelledby="sideMenuLabel">
+ <div class="offcanvas-header">
+ <h5 class="offcanvas-title" id="sideMenuLabel"><i class="bi bi-list me-2"></i>Menú</h5>
+ <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+ </div>
+ <div class="offcanvas-body">
+ <nav class="nav flex-column">
+ <a class="nav-link @ActiveClass("/Dashboard")" asp-page="/Dashboard/Index"><i class="bi bi-speedometer2 me-2"></i>Panel</a>
+ <div class="mt-3 mb-1 text-uppercase small text-muted">Catálogo</div>
+ <a class="nav-link @ActiveClass("/Clientes")" asp-page="/Clientes/Index"><i class="bi bi-people me-2"></i>Clientes</a>
+ <a class="nav-link @ActiveClass("/Mascotas")" asp-page="/Mascotas/Index"><i class="bi bi-paw me-2"></i>Mascotas</a>
+ <a class="nav-link @ActiveClass("/Veterinarios")" asp-page="/Veterinarios/Index"><i class="bi bi-person-badge me-2"></i>Veterinarios</a>
+ <a class="nav-link @ActiveClass("/Servicios")" asp-page="/Servicios/Index"><i class="bi bi-bag-check me-2"></i>Servicios</a>
+ <div class="mt-3 mb-1 text-uppercase small text-muted">Gestión</div>
+ <a class="nav-link @ActiveClass("/Consultas")" asp-page="/Consultas/Index"><i class="bi bi-journal-medical me-2"></i>Consultas</a>
+ </nav>
+ </div>
+ </div>
+
+ <main class="container my-4">
+ @RenderBody()
+ </main>
+
+ <footer class="bg-light border-top py-3 mt-auto">
+ <div class="container d-flex justify-content-between align-items-center">
+ <span class="text-muted">&copy; @DateTime.UtcNow.Year - PetCare</span>
+ <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacidad</a>
+ </div>
+ </footer>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+ integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+ crossorigin="anonymous"></script>
+ <script src="~/js/site.js" asp-append-version="true"></script>
+ @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

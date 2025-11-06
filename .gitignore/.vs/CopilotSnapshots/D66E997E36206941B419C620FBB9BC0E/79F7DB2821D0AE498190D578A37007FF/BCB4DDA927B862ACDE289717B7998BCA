@@ -1,0 +1,159 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Infrastructure.Data;
+
+namespace PetCareService.Infrastructure.Seeding;
+
+public class DataSeeder
+{
+ private readonly PetCareDbContext _db;
+ private readonly UserManager<IdentityUser> _userManager;
+ private readonly RoleManager<IdentityRole> _roleManager;
+
+ public DataSeeder(PetCareDbContext db, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+ {
+ _db = db;
+ _userManager = userManager;
+ _roleManager = roleManager;
+ }
+
+ public async Task SeedAsync()
+ {
+ //0) Seed de identidad (roles y usuario admin)
+ await SeedIdentityAsync();
+
+ // Insertar más datos y optimizar: una sola escritura al final
+ const int InsertCount =10; //5 más que antes (total10 por entidad por ejecución)
+ var rnd = new Random();
+ var tag = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff"); // sufijo para evitar duplicados
+
+ //1) Clientes
+ var clientes = new List<Cliente>(InsertCount);
+ for (int i =1; i <= InsertCount; i++)
+ {
+ clientes.Add(new Cliente
+ {
+ Nombre = i %2 ==0 ? "Ana" : "Luis",
+ Apellido = i %3 ==0 ? "Pérez" : i %3 ==1 ? "Gómez" : "Fernández",
+ Email = $"cliente{i}-{tag}@example.com",
+ Telefono = $"555-{1000 + i:D4}",
+ Direccion = $"Calle {i}"
+ });
+ }
+ _db.Clientes.AddRange(clientes);
+
+ //2) Mascotas (relacionadas a clientes nuevos sin consultar la BD)
+ string[] especies = ["Perro", "Gato", "Ave", "Conejo", "Tortuga"]; 
+ string[] razas = ["Labrador", "Siames", "Canario", "Mini Lop", "Oreada"]; 
+ var mascotas = new List<Mascota>(InsertCount);
+ for (int i =1; i <= InsertCount; i++)
+ {
+ mascotas.Add(new Mascota
+ {
+ Nombre = i %2 ==0 ? $"Fido{i}-{tag}" : $"Mishi{i}-{tag}",
+ Especie = especies[(i -1) % especies.Length],
+ Raza = razas[(i -1) % razas.Length],
+ FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-rnd.Next(1,12)).AddDays(-rnd.Next(0,365))),
+ Cliente = clientes[rnd.Next(clientes.Count)]
+ });
+ }
+ _db.Mascotas.AddRange(mascotas);
+
+ //3) Veterinarios
+ var veterinarios = new List<Veterinario>(InsertCount);
+ for (int i =1; i <= InsertCount; i++)
+ {
+ veterinarios.Add(new Veterinario
+ {
+ Nombre = i %2 ==0 ? "Carla" : "Diego",
+ Apellido = i %3 ==0 ? "Suárez" : i %3 ==1 ? "López" : "García",
+ Matricula = $"VET-{i:000}-{tag}",
+ Email = $"vet{i}-{tag}@example.com",
+ Telefono = $"555-11{i:00}"
+ });
+ }
+ _db.Veterinarios.AddRange(veterinarios);
+
+ //4) Servicios
+ var servicios = new List<Servicio>(InsertCount)
+ {
+ new() { Nombre = $"Consulta General {tag}", Descripcion = "Revisión de rutina", CostoBase =30.00m },
+ new() { Nombre = $"Vacunación {tag}", Descripcion = "Aplicación de vacunas", CostoBase =20.00m },
+ new() { Nombre = $"Desparasitación {tag}", Descripcion = "Tratamiento antiparasitario", CostoBase =15.00m },
+ new() { Nombre = $"Control dental {tag}", Descripcion = "Limpieza dental", CostoBase =45.00m },
+ new() { Nombre = $"Radiografía {tag}", Descripcion = "Placas radiográficas", CostoBase =60.00m }
+ };
+ while (servicios.Count < InsertCount)
+ {
+ var n = servicios.Count +1;
+ servicios.Add(new Servicio { Nombre = $"Servicio {n} {tag}", Descripcion = "Servicio adicional", CostoBase =10 + n });
+ }
+ _db.Servicios.AddRange(servicios);
+
+ //5) Consultas +6) Detalles y totales (todo en memoria)
+ var consultas = new List<Consulta>(InsertCount);
+ var detalles = new List<DetalleConsulta>(InsertCount);
+ for (int i =1; i <= InsertCount; i++)
+ {
+ var mascota = mascotas[rnd.Next(mascotas.Count)];
+ var vet = veterinarios[rnd.Next(veterinarios.Count)];
+ var consulta = new Consulta
+ {
+ Fecha = DateTime.UtcNow.AddDays(-i),
+ Mascota = mascota,
+ Veterinario = vet,
+ Observaciones = $"Consulta auto-seed {tag}-{i}",
+ Total =0m
+ };
+ consultas.Add(consulta);
+
+ var srv = servicios[rnd.Next(servicios.Count)];
+ var cantidad =1;
+ var precio = srv.CostoBase;
+ var det = new DetalleConsulta
+ {
+ Consulta = consulta,
+ Servicio = srv,
+ Cantidad = cantidad,
+ PrecioUnitario = precio,
+ Subtotal = precio * cantidad
+ };
+ detalles.Add(det);
+ consulta.Total = det.Subtotal;
+ }
+ _db.Consultas.AddRange(consultas);
+ _db.DetallesConsulta.AddRange(detalles);
+
+ // Escritura única
+ await _db.SaveChangesAsync();
+ }
+
+ private async Task SeedIdentityAsync()
+ {
+ const string adminRole = "Admin";
+ const string userRole = "User";
+ const string adminEmail = "admin@petcare.local";
+ const string adminPassword = "P@ssw0rd!23";
+
+ if (!await _roleManager.RoleExistsAsync(adminRole))
+ {
+ await _roleManager.CreateAsync(new IdentityRole(adminRole));
+ }
+ if (!await _roleManager.RoleExistsAsync(userRole))
+ {
+ await _roleManager.CreateAsync(new IdentityRole(userRole));
+ }
+
+ var admin = await _userManager.FindByEmailAsync(adminEmail);
+ if (admin == null)
+ {
+ admin = new IdentityUser { UserName = adminEmail, Email = adminEmail, EmailConfirmed = true };
+ var createResult = await _userManager.CreateAsync(admin, adminPassword);
+ if (createResult.Succeeded)
+ {
+ await _userManager.AddToRoleAsync(admin, adminRole);
+ }
+ }
+ }
+}

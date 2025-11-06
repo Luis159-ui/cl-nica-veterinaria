@@ -1,0 +1,35 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Domain.Repositories;
+
+namespace PetCareService.Web.Pages.Mascotas;
+
+public class CreateModel(IUnitOfWork uow) : PageModel
+{
+ [BindProperty]
+ public Mascota Input { get; set; } = new();
+ public IEnumerable<SelectListItem> ClientesOptions { get; set; } = Enumerable.Empty<SelectListItem>();
+
+ public async Task OnGetAsync()
+ {
+ ClientesOptions = await uow.ClientesQueryable
+ .OrderBy(c => c.Apellido).ThenBy(c => c.Nombre)
+ .Select(c => new SelectListItem { Value = c.Id.ToString(), Text = c.Nombre + " " + c.Apellido })
+ .ToListAsync();
+ }
+
+ public async Task<IActionResult> OnPostAsync()
+ {
+ if (!ModelState.IsValid)
+ {
+ await OnGetAsync();
+ return Page();
+ }
+ await uow.Mascotas.AddAsync(Input);
+ await uow.CommitAsync();
+ return RedirectToPage("Index");
+ }
+}

@@ -1,0 +1,43 @@
+﻿using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Infrastructure.Data;
+
+namespace PetCareService.Infrastructure.Seeding;
+
+public class DataSeeder
+{
+ private readonly PetCareDbContext _db;
+ public DataSeeder(PetCareDbContext db)
+ {
+ _db = db;
+ }
+
+ public async Task SeedAsync()
+ {
+ if (!await _db.Clientes.AnyAsync())
+ {
+ var cliente1 = new Cliente { Nombre = "Ana", Apellido = "Pérez", Email = "ana@example.com", Telefono = "555-1000" };
+ var cliente2 = new Cliente { Nombre = "Luis", Apellido = "Gómez", Email = "luis@example.com", Telefono = "555-2000" };
+ _db.Clientes.AddRange(cliente1, cliente2);
+ await _db.SaveChangesAsync();
+
+ _db.Mascotas.AddRange(
+ new Mascota { Nombre = "Fido", Especie = "Perro", Raza = "Labrador", ClienteId = cliente1.Id },
+ new Mascota { Nombre = "Mishi", Especie = "Gato", Raza = "Siamés", ClienteId = cliente2.Id }
+ );
+
+ _db.Veterinarios.AddRange(
+ new Veterinario { Nombre = "Carla", Apellido = "Suárez", Matricula = "VET-001" },
+ new Veterinario { Nombre = "Diego", Apellido = "López", Matricula = "VET-002" }
+ );
+
+ _db.Servicios.AddRange(
+ new Servicio { Nombre = "Consulta General", Descripcion = "Revisión de rutina", CostoBase =30 },
+ new Servicio { Nombre = "Vacunación", Descripcion = "Aplicación de vacunas", CostoBase =20 },
+ new Servicio { Nombre = "Desparasitación", Descripcion = "Tratamiento antiparasitario", CostoBase =15 }
+ );
+
+ await _db.SaveChangesAsync();
+ }
+ }
+}

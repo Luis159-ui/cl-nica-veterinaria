@@ -1,0 +1,11 @@
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\bin\Debug\net9.0\PetCareService.Domain.deps.json
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\bin\Debug\net9.0\PetCareService.Domain.dll
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\bin\Debug\net9.0\PetCareService.Domain.pdb
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\obj\Debug\net9.0\PetCareService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\obj\Debug\net9.0\PetCareService.Domain.AssemblyInfoInputs.cache
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\obj\Debug\net9.0\PetCareService.Domain.AssemblyInfo.cs
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\obj\Debug\net9.0\PetCareService.Domain.csproj.CoreCompileInputs.cache
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\obj\Debug\net9.0\PetCareService.Domain.dll
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\obj\Debug\net9.0\refint\PetCareService.Domain.dll
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\obj\Debug\net9.0\PetCareService.Domain.pdb
+C:\Users\USUARIO\source\repos\PetCareService\PetCareService.Domain\obj\Debug\net9.0\ref\PetCareService.Domain.dll

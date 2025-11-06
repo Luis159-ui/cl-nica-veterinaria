@@ -1,0 +1,28 @@
+@page "{id:int}"
+@model PetCareService.Web.Pages.Mascotas.DetailsModel
+@{
+ ViewData["Title"] = "Detalle Mascota";
+}
+<h1>Detalle de mascota</h1>
+<hr />
+<dl class="row">
+ <dt class="col-sm-2">Nombre</dt>
+ <dd class="col-sm-10">@Model.Entity?.Nombre</dd>
+ <dt class="col-sm-2">Especie</dt>
+ <dd class="col-sm-10">@Model.Entity?.Especie</dd>
+ <dt class="col-sm-2">Raza</dt>
+ <dd class="col-sm-10">@Model.Entity?.Raza</dd>
+ <dt class="col-sm-2">Dueño</dt>
+ <dd class="col-sm-10">@Model.Entity?.Cliente?.Nombre @Model.Entity?.Cliente?.Apellido</dd>
+</dl>
+<h5 class="mt-4">Consultas</h5>
+<table class="table table-sm">
+ <thead><tr><th>Fecha</th><th>Veterinario</th><th class="text-end">Total</th></tr></thead>
+ <tbody>
+ @foreach (var c in Model.Consultas)
+ {
+ <tr><td>@c.Fecha.ToLocalTime().ToString("g")</td><td>@c.Veterinario?.Nombre @c.Veterinario?.Apellido</td><td class="text-end">@c.Total.ToString("C")</td></tr>
+ }
+ </tbody>
+</table>
+<a asp-page="Index" class="btn btn-secondary">Volver</a>

@@ -1,0 +1,49 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<PetCareService.Web.DTOs.ServicioDto>
+@{
+ ViewData["Title"] = "Servicios";
+}
+<div class="container mt-4">
+ <h2>Servicios</h2>
+ <form method="get" class="row g-2 mb-3">
+ <div class="col-md-6">
+ <input name="q" value="@ViewBag.Query" class="form-control" placeholder="Buscar por nombre" />
+ </div>
+ <div class="col-md-2">
+ <button class="btn btn-primary w-100" type="submit">Buscar</button>
+ </div>
+ <div class="col-md-4 text-end">
+ <a class="btn btn-success" asp-action="Create">Nuevo Servicio</a>
+ </div>
+ </form>
+ <div class="table-responsive">
+ <table class="table table-striped">
+ <thead>
+ <tr>
+ <th>Nombre</th>
+ <th>Descripción</th>
+ <th class="text-end">Costo base</th>
+ <th></th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var item in Model)
+ {
+ <tr>
+ <td>@item.Nombre</td>
+ <td>@item.Descripcion</td>
+ <td class="text-end">@item.CostoBase.ToString("C")</td>
+ <td class="text-end">
+ <a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+ <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+ </td>
+ </tr>
+ }
+ </tbody>
+ </table>
+ </div>
+ <div class="d-flex justify-content-center">
+ @Html.PagedListPager(Model, page => Url.Action("Index", new { page, q = ViewBag.Query }))
+ </div>
+</div>

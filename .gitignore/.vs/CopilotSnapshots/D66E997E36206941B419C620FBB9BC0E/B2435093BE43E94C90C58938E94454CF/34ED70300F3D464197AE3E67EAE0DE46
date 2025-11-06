@@ -1,0 +1,23 @@
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
+using PetCareService.Domain.Entities;
+using PetCareService.Domain.Repositories;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace PetCareService.Web.Pages.Clientes;
+
+public class IndexModel(IUnitOfWork uow) : PageModel
+{
+ public List<Cliente> Clientes { get; set; } = [];
+ [BindProperty(SupportsGet = true)] public string? Q { get; set; }
+
+ public async Task OnGetAsync()
+ {
+ var query = uow.ClientesQueryable;
+ if (!string.IsNullOrWhiteSpace(Q))
+ {
+ query = query.Where(c => EF.Functions.Like(c.Nombre+" "+c.Apellido, $"%{Q}%") || (c.Email ?? "").Contains(Q));
+ }
+ Clientes = await query.OrderBy(c => c.Apellido).ThenBy(c => c.Nombre).Take(200).ToListAsync();
+ }
+}

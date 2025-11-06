@@ -1,0 +1,3 @@
+﻿@using PetCareService.Domain.Entities
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@namespace PetCareService.Web.Pages

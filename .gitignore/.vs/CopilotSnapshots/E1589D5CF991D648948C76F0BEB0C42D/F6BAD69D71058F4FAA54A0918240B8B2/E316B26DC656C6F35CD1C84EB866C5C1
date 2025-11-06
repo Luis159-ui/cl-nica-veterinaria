@@ -1,0 +1,21 @@
+﻿@page
+@model PetCareService.Web.Pages.Admin.ResetModel
+@{
+ ViewData["Title"] = "Reiniciar datos";
+}
+
+<h1>Reiniciar datos</h1>
+
+@if (TempData["ResetMessage"] is string msg)
+{
+ <div class="alert alert-success">@msg</div>
+}
+
+<p>Esta acción borrará todos los datos de negocio: Clientes, Mascotas, Consultas, Detalles, Servicios y Veterinarios. No borra usuarios/roles.</p>
+
+<form method="post" class="mb-3">
+ <button type="submit" class="btn btn-danger" onclick="return confirm('¿Seguro que quieres borrar todos los datos?');">Borrar todos los datos</button>
+</form>
+<form method="post" asp-page-handler="Seed10">
+ <button type="submit" class="btn btn-primary">Cargar 10 registros por entidad</button>
+</form>

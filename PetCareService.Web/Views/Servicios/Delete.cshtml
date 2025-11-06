@@ -1,0 +1,13 @@
+@model PetCareService.Web.DTOs.ServicioDto
+@{
+ ViewData["Title"] = "Eliminar servicio";
+}
+<div class="container mt-4">
+ <h2>Eliminar servicio</h2>
+ <div class="alert alert-warning">¿Está seguro que desea eliminar el servicio <strong>@Model.Nombre</strong>?</div>
+ <form asp-action="Delete" method="post">
+ <input type="hidden" asp-for="Id" />
+ <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+ <button type="submit" class="btn btn-danger">Eliminar</button>
+ </form>
+</div>

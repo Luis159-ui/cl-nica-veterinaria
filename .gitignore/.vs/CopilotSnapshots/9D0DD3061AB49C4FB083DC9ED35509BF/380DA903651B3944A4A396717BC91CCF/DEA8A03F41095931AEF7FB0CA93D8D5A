@@ -1,0 +1,34 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<ul class="navbar-nav ms-auto">
+ @if (SignInManager.IsSignedIn(User))
+ {
+ <li class="nav-item">
+ @if (User.IsInRole("Admin"))
+ {
+ <a class="nav-link" asp-page="/Admin/Reset">Admin: Reiniciar datos</a>
+ }
+ </li>
+ <li class="nav-item dropdown">
+ <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+ <i class="bi bi-person-circle"></i> @User.Identity?.Name
+ </a>
+ <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+ <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">Perfil</a></li>
+ <li><hr class="dropdown-divider" /></li>
+ <li>
+ <form class="px-3" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index","Home", new { area = "" })" method="post">
+ <button type="submit" class="dropdown-item p-0 btn btn-link">Cerrar sesión</button>
+ </form>
+ </li>
+ </ul>
+ </li>
+ }
+ else
+ {
+ <li class="nav-item"><a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a></li>
+ <li class="nav-item"><a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Registrarse</a></li>
+ }
+</ul>

@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+<div class="p-5 mb-4 bg-light rounded-3 border">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Bienvenido a PetCare</h1>
+        <p class="col-md-8 fs-5">Gestione clientes, mascotas, servicios y consultas de su clínica veterinaria desde una interfaz simple y eficiente.</p>
+        <a class="btn btn-primary btn-lg me-2" asp-page="/Consultas/Index"><i class="bi bi-calendar2-week"></i> Ver consultas</a>
+        <a class="btn btn-outline-primary btn-lg" asp-page="/Clientes/Index"><i class="bi bi-people"></i> Ver clientes</a>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-people me-1"></i>Clientes</h5>
+                <p class="card-text">Alta, edición y consulta de clientes.</p>
+                <a asp-page="/Clientes/Index" class="stretched-link">Ir a Clientes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-heart-pulse me-1"></i>Mascotas</h5>
+                <p class="card-text">Información y seguimiento de mascotas.</p>
+                <a asp-page="/Mascotas/Index" class="stretched-link">Ir a Mascotas</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-person-vcard me-1"></i>Veterinarios</h5>
+                <p class="card-text">Gestione el equipo profesional.</p>
+                <a asp-page="/Veterinarios/Index" class="stretched-link">Ir a Veterinarios</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-bag-check me-1"></i>Servicios</h5>
+                <p class="card-text">Catálogo de servicios y precios.</p>
+                <a asp-page="/Servicios/Index" class="stretched-link">Ir a Servicios</a>
+            </div>
+        </div>
+    </div>
+</div>

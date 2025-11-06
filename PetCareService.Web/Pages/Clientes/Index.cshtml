@@ -1,0 +1,98 @@
+@page
+@model PetCareService.Web.Pages.Clientes.IndexModel
+@{
+ ViewData["Title"] = "Clientes";
+}
+<h1 class="mb-3">Clientes</h1>
+@if (TempData["ClienteSuccess"] is string msg)
+{
+ <div class="alert alert-success">@msg</div>
+}
+@if (TempData["ClienteWarning"] is string warn)
+{
+ <div class="alert alert-warning">@warn</div>
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <form method="get" class="d-flex" role="search">
+ <input name="q" value="@Model.Q" class="form-control me-2" placeholder="Buscar por nombre o email" />
+ <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+ </form>
+ <div class="d-flex gap-2">
+ <a asp-page="Create" class="btn btn-primary">Nuevo cliente</a>
+ <button type="button" id="btn-enter-select" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Eliminar...</button>
+ </div>
+</div>
+<form method="post" asp-page-handler="BulkDelete" onsubmit="return confirm('¿Eliminar los clientes seleccionados?');">
+ <div class="d-flex justify-content-between align-items-center mb-2 d-none" id="bulk-actions">
+ <div class="d-flex gap-2">
+ <button class="btn btn-danger btn-sm" type="submit"><i class="bi bi-trash"></i> Eliminar seleccionados</button>
+ <button class="btn btn-outline-secondary btn-sm" type="button" id="btn-cancel-select">Cancelar</button>
+ </div>
+ </div>
+ <table class="table table-striped align-middle">
+ <thead>
+ <tr>
+ <th style="width:32px" id="col-select" class="d-none"><input type="checkbox" id="chk-all" /></th>
+ <th>Nombre</th>
+ <th>Apellido</th>
+ <th>Email</th>
+ <th>Teléfono</th>
+ <th></th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var c in Model.Clientes)
+ {
+ <tr>
+ <td class="select-cell d-none"><input type="checkbox" name="SelectedIds" value="@c.Id" class="chk-row" /></td>
+ <td>@c.Nombre</td>
+ <td>@c.Apellido</td>
+ <td>@c.Email</td>
+ <td>@c.Telefono</td>
+ <td class="text-end">
+ <a asp-page="Details" asp-route-id="@c.Id" class="btn btn-sm btn-outline-secondary">Detalles</a>
+ <a asp-page="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary ms-1">Editar</a>
+ @* Eliminado botón por fila: se usa selección masiva *@
+ </td>
+ </tr>
+ }
+ </tbody>
+ </table>
+</form>
+@{
+ var route = new Dictionary<string, string?>
+ {
+ ["q"] = Model.Q,
+ ["handler"] = null // asegura Url.Page sin handler
+ };
+}
+<partial name="Shared/_Pagination" model="@(new PaginationModel { Page = Model.PageNumber, TotalPages = Model.TotalPages, TotalCount = Model.TotalCount, PageSize =10, RouteValues = route })" />
+@section Scripts{
+ <script>
+ (function(){
+ const chkAll = document.getElementById('chk-all');
+ const rowChecks = () => document.querySelectorAll('.chk-row');
+ const colSelect = document.getElementById('col-select');
+ const bulk = document.getElementById('bulk-actions');
+ const btnEnter = document.getElementById('btn-enter-select');
+ const btnCancel = document.getElementById('btn-cancel-select');
+ const selectCells = () => document.querySelectorAll('.select-cell');
+
+ function setSelectMode(on){
+ if(!colSelect || !bulk) return;
+ colSelect.classList.toggle('d-none', !on);
+ bulk.classList.toggle('d-none', !on);
+ selectCells().forEach(td=> td.classList.toggle('d-none', !on));
+ if(!on){
+ // limpiar selección
+ if (chkAll) chkAll.checked = false;
+ rowChecks().forEach(r=> r.checked = false);
+ }
+ }
+
+ chkAll?.addEventListener('change', function(){ rowChecks().forEach(r=> r.checked = chkAll.checked); });
+ btnEnter?.addEventListener('click', function(){ setSelectMode(true); });
+ btnCancel?.addEventListener('click', function(){ setSelectMode(false); });
+ })();
+ </script>
+}

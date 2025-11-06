@@ -1,0 +1,47 @@
+﻿@page
+@model PetCareService.Web.Pages.Veterinarios.IndexModel
+@{
+ ViewData["Title"] = "Veterinarios";
+}
+<h1 class="mb-3">Veterinarios</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <form method="get" class="d-flex" role="search">
+ <input name="q" value="@Model.Q" class="form-control me-2" placeholder="Buscar por nombre o matrícula" />
+ <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+ </form>
+ <a asp-page="Create" class="btn btn-primary">Nuevo veterinario</a>
+</div>
+<table class="table table-striped align-middle">
+ <thead>
+ <tr>
+ <th>Nombre</th>
+ <th>Apellido</th>
+ <th>Matrícula</th>
+ <th>Email</th>
+ <th></th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var v in Model.Veterinarios)
+ {
+ <tr>
+ <td>@v.Nombre</td>
+ <td>@v.Apellido</td>
+ <td>@v.Matricula</td>
+ <td>@v.Email</td>
+ <td class="text-end">
+ <a asp-page="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+ <a asp-page="Delete" asp-route-id="@v.Id" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
+ </td>
+ </tr>
+ }
+ </tbody>
+</table>
+@{
+ var route = new Dictionary<string, string?>
+ {
+ ["q"] = Model.Q,
+ ["handler"] = null
+ };
+}
+<partial name="Shared/_Pagination" model="@(new PaginationModel { Page = Model.PageNumber, TotalPages = Model.TotalPages, RouteValues = route })" />

@@ -1,0 +1,22 @@
+﻿namespace PetCareService.Domain.Entities;
+
+using System.ComponentModel.DataAnnotations;
+
+public class DetalleConsulta
+{
+ public int Id { get; set; }
+
+ [Required]
+ public int ConsultaId { get; set; }
+ public Consulta Consulta { get; set; } = null!;
+
+ [Required]
+ public int ServicioId { get; set; }
+ public Servicio Servicio { get; set; } = null!;
+
+ [Range(1, int.MaxValue)]
+ public int Cantidad { get; set; } =1; // >=1
+
+ [Range(0, double.MaxValue)]
+ public decimal PrecioUnitario { get; set; } // >=0
+}

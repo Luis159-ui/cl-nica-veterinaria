@@ -1,0 +1,48 @@
+﻿@model PetCareService.Web.Models.PaginationModel
+@using Microsoft.AspNetCore.Routing
+@{
+ var page = Model.Page <=0 ?1 : Model.Page;
+ var totalPages = Model.TotalPages <=0 ?1 : Model.TotalPages;
+ var hasItems = Model.TotalCount >0;
+ var from = hasItems ? ((page -1) * Model.PageSize +1) :0;
+ var to = hasItems ? Math.Min(page * Model.PageSize, Model.TotalCount) :0;
+
+ var baseValues = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+ if (Model.RouteValues != null)
+ {
+ foreach (var kv in Model.RouteValues)
+ {
+ if (!string.Equals(kv.Key, "PageNumber", StringComparison.OrdinalIgnoreCase) && kv.Value is not null)
+ {
+ baseValues[kv.Key] = kv.Value;
+ }
+ }
+ }
+ string urlWithPage(int p)
+ {
+ var rv = new RouteValueDictionary(baseValues);
+ rv["PageNumber"] = p;
+ return Url.Page(null, rv)!;
+ }
+}
+<div class="d-flex justify-content-between align-items-center mt-2">
+ <small class="text-muted">Mostrando @from-@to de @Model.TotalCount</small>
+ <nav aria-label="Paginación">
+ <ul class="pagination mb-0">
+ <li class="page-item @(page <=1 || !hasItems ? "disabled" : "")">
+ <a class="page-link" href="@((page <=1 || !hasItems) ? "#" : urlWithPage(page -1))" aria-label="Anterior">&laquo;</a>
+ </li>
+ @for (int p =1; p <= totalPages; p++)
+ {
+ var active = page == p ? "active" : string.Empty;
+ var disabled = !hasItems ? " disabled" : string.Empty;
+ <li class="page-item @active@disabled">
+ <a class="page-link" href="@(!hasItems ? "#" : urlWithPage(p))">@p</a>
+ </li>
+ }
+ <li class="page-item @(page >= totalPages || !hasItems ? "disabled" : "")">
+ <a class="page-link" href="@((page >= totalPages || !hasItems) ? "#" : urlWithPage(page +1))" aria-label="Siguiente">&raquo;</a>
+ </li>
+ </ul>
+ </nav>
+</div>

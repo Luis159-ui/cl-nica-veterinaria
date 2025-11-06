@@ -1,0 +1,39 @@
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Domain.Repositories;
+
+namespace PetCareService.Web.Pages.Veterinarios;
+
+public class IndexModel(IUnitOfWork uow) : PageModel
+{
+    public List<Veterinario> Veterinarios { get; set; } = [];
+    public string? Q { get; set; }
+
+    // Paginación
+    [Microsoft.AspNetCore.Mvc.BindProperty(SupportsGet = true)] public int PageNumber { get; set; } =1;
+    public int TotalPages { get; set; }
+    public int TotalCount { get; set; }
+    private const int PageSize =10;
+
+    public async Task OnGetAsync(string? q)
+    {
+        Q = q;
+        var query = uow.VeterinariosQueryable;
+        if (!string.IsNullOrWhiteSpace(q))
+        {
+            query = query.Where(v => EF.Functions.Like(v.Nombre+" "+v.Apellido, $"%{q}%") || EF.Functions.Like(v.Matricula ?? "", $"%{q}%"));
+        }
+
+        TotalCount = await query.CountAsync();
+        TotalPages = (int)Math.Ceiling(TotalCount / (double)PageSize);
+        if (PageNumber <1) PageNumber =1;
+        if (TotalPages >0 && PageNumber > TotalPages) PageNumber = TotalPages;
+
+        Veterinarios = await query
+            .OrderBy(v => v.Apellido).ThenBy(v => v.Nombre)
+            .Skip((PageNumber -1) * PageSize)
+            .Take(PageSize)
+            .ToListAsync();
+    }
+}

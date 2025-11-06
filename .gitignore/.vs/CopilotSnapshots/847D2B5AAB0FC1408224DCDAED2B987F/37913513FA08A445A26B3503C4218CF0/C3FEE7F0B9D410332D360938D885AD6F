@@ -1,0 +1,13 @@
+﻿namespace PetCareService.Domain.Entities;
+
+public class Cliente
+{
+ public int Id { get; set; }
+ public string Nombre { get; set; } = null!; // Requerido
+ public string? Apellido { get; set; }
+ public string Email { get; set; } = null!; // Requerido
+ public string? Telefono { get; set; }
+
+ // Relaciones
+ public ICollection<Consulta> Consultas { get; set; } = new List<Consulta>();
+}

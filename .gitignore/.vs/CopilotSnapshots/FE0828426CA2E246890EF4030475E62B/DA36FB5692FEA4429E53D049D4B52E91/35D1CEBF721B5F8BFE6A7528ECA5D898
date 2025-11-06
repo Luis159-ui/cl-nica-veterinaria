@@ -1,0 +1,96 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Domain.Repositories;
+
+namespace PetCareService.Web.Pages.Consultas;
+
+public class CreateModel(IUnitOfWork uow) : PageModel
+{
+ [BindProperty] public Consulta Input { get; set; } = new();
+[BindProperty] public  List<DetalleItem> Detalles { get; set; } = new() { new DetalleItem() };
+ public IEnumerable<SelectListItem> MascotasOptions { get; set; } = Enumerable.Empty<SelectListItem>();
+ public IEnumerable<SelectListItem> VeterinariosOptions { get; set; } = Enumerable.Empty<SelectListItem>();
+ public IEnumerable<SelectListItem> ServiciosOptions { get; set; } = Enumerable.Empty<SelectListItem>();
+ public Dictionary<int, decimal> ServiciosPrecios { get; set; } = new();
+
+ public class DetalleItem
+ {
+ public int ServicioId { get; set; }
+ }
+
+ public async Task OnGetAsync()
+ {
+ await LoadOptions();
+ }
+
+ public async Task<IActionResult> OnPostAsync()
+ {
+ var lineasValidas = (Detalles ?? []).Where(d => d.ServicioId >0).ToList();
+ if (!lineasValidas.Any())
+ {
+ ModelState.AddModelError(string.Empty, "Debes agregar al menos un servicio.");
+ await LoadOptions();
+ return Page();
+ }
+ if (!ModelState.IsValid)
+ {
+ await LoadOptions();
+ return Page();
+ }
+
+ await uow.Consultas.AddAsync(Input);
+ await uow.CommitAsync();
+
+ var idsServicios = lineasValidas.Select(l => l.ServicioId).Distinct().ToList();
+ var serviciosDic = await uow.ServiciosQueryable
+ .Where(s => idsServicios.Contains(s.Id))
+ .ToDictionaryAsync(s => s.Id, s => s);
+
+ var detalles = new List<DetalleConsulta>();
+ foreach (var l in lineasValidas)
+ {
+ if (!serviciosDic.TryGetValue(l.ServicioId, out var srv)) continue;
+ var precio = srv.CostoBase;
+ detalles.Add(new DetalleConsulta
+ {
+ ConsultaId = Input.Id,
+ ServicioId = srv.Id,
+ Cantidad =1,
+ PrecioUnitario = precio,
+ Subtotal = precio
+ });
+ }
+ if (detalles.Count ==0)
+ {
+ ModelState.AddModelError(string.Empty, "Los servicios seleccionados no son válidos.");
+ await LoadOptions();
+ return Page();
+ }
+ await uow.Detalles.AddRangeAsync(detalles);
+ Input.Total = detalles.Sum(d => d.Subtotal);
+ await uow.CommitAsync();
+
+ return RedirectToPage("Index");
+ }
+
+ private async Task LoadOptions()
+ {
+ MascotasOptions = await uow.MascotasQueryable.Include(m => m.Cliente)
+ .OrderBy(m => m.Nombre)
+ .Select(m => new SelectListItem { Value = m.Id.ToString(), Text = m.Nombre + " (" + m.Cliente.Nombre + " " + m.Cliente.Apellido + ")" })
+ .ToListAsync();
+ VeterinariosOptions = await uow.VeterinariosQueryable
+ .OrderBy(v => v.Apellido).ThenBy(v => v.Nombre)
+ .Select(v => new SelectListItem { Value = v.Id.ToString(), Text = v.Nombre + " " + v.Apellido })
+ .ToListAsync();
+ var servicios = await uow.ServiciosQueryable
+ .OrderBy(s => s.Nombre)
+ .Select(s => new { s.Id, s.Nombre, s.CostoBase })
+ .ToListAsync();
+ ServiciosOptions = servicios.Select(s => new SelectListItem { Value = s.Id.ToString(), Text = s.Nombre });
+ ServiciosPrecios = servicios.ToDictionary(s => s.Id, s => s.CostoBase);
+ }
+}

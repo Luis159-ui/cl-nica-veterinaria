@@ -1,0 +1,99 @@
+﻿using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Infrastructure.Data;
+
+namespace PetCareService.Infrastructure.Seeding;
+
+public class DataSeeder
+{
+ private readonly PetCareDbContext _db;
+ public DataSeeder(PetCareDbContext db)
+ {
+ _db = db;
+ }
+
+ public async Task SeedAsync()
+ {
+ // Clientes, Mascotas, Veterinarios, Servicios
+ if (!await _db.Clientes.AnyAsync())
+ {
+ var cliente1 = new Cliente { Nombre = "Ana", Apellido = "Pérez", Email = "ana@example.com", Telefono = "555-1000" };
+ var cliente2 = new Cliente { Nombre = "Luis", Apellido = "Gómez", Email = "luis@example.com", Telefono = "555-2000" };
+ var cliente3 = new Cliente { Nombre = "María", Apellido = "Rodríguez", Email = "maria@example.com", Telefono = "555-3000" };
+ _db.Clientes.AddRange(cliente1, cliente2, cliente3);
+ await _db.SaveChangesAsync();
+
+ _db.Mascotas.AddRange(
+ new Mascota { Nombre = "Fido", Especie = "Perro", Raza = "Labrador", ClienteId = cliente1.Id },
+ new Mascota { Nombre = "Mishi", Especie = "Gato", Raza = "Siamés", ClienteId = cliente2.Id },
+ new Mascota { Nombre = "Toby", Especie = "Perro", Raza = "Caniche", ClienteId = cliente3.Id }
+ );
+
+ _db.Veterinarios.AddRange(
+ new Veterinario { Nombre = "Carla", Apellido = "Suárez", Matricula = "VET-001", Email = "carla@vet.com" },
+ new Veterinario { Nombre = "Diego", Apellido = "López", Matricula = "VET-002", Email = "diego@vet.com" }
+ );
+
+ _db.Servicios.AddRange(
+ new Servicio { Nombre = "Consulta General", Descripcion = "Revisión de rutina", CostoBase =30 },
+ new Servicio { Nombre = "Vacunación", Descripcion = "Aplicación de vacunas", CostoBase =20 },
+ new Servicio { Nombre = "Desparasitación", Descripcion = "Tratamiento antiparasitario", CostoBase =15 },
+ new Servicio { Nombre = "Baño", Descripcion = "Baño y cepillado", CostoBase =18 }
+ );
+
+ await _db.SaveChangesAsync();
+ }
+
+ // Consultas y Detalles
+ if (!await _db.Consultas.AnyAsync())
+ {
+ var mascota1 = await _db.Mascotas.AsNoTracking().FirstOrDefaultAsync();
+ var mascota2 = await _db.Mascotas.AsNoTracking().Skip(1).FirstOrDefaultAsync();
+ var vet1 = await _db.Veterinarios.AsNoTracking().FirstOrDefaultAsync();
+ var vet2 = await _db.Veterinarios.AsNoTracking().Skip(1).FirstOrDefaultAsync();
+ var srvConsulta = await _db.Servicios.AsNoTracking().FirstAsync(s => s.Nombre == "Consulta General");
+ var srvVacuna = await _db.Servicios.AsNoTracking().FirstAsync(s => s.Nombre == "Vacunación");
+ var srvDespara = await _db.Servicios.AsNoTracking().FirstAsync(s => s.Nombre == "Desparasitación");
+
+ if (mascota1 != null && vet1 != null)
+ {
+ var c1 = new Consulta
+ {
+ MascotaId = mascota1.Id,
+ VeterinarioId = vet1.Id,
+ Fecha = DateTime.UtcNow.AddDays(-2),
+ Observaciones = "Chequeo general, aplicación de vacuna.",
+ Total =0
+ };
+ _db.Consultas.Add(c1);
+ await _db.SaveChangesAsync();
+
+ var d11 = new DetalleConsulta { ConsultaId = c1.Id, ServicioId = srvConsulta.Id, Cantidad =1, PrecioUnitario = srvConsulta.CostoBase, Subtotal = srvConsulta.CostoBase };
+ var d12 = new DetalleConsulta { ConsultaId = c1.Id, ServicioId = srvVacuna.Id, Cantidad =1, PrecioUnitario = srvVacuna.CostoBase, Subtotal = srvVacuna.CostoBase };
+ _db.DetallesConsulta.AddRange(d11, d12);
+ c1.Total = d11.Subtotal + d12.Subtotal;
+ }
+
+ if (mascota2 != null && vet2 != null)
+ {
+ var c2 = new Consulta
+ {
+ MascotaId = mascota2.Id,
+ VeterinarioId = vet2.Id,
+ Fecha = DateTime.UtcNow.AddDays(-1),
+ Observaciones = "Desparasitación anual.",
+ Total =0
+ };
+ _db.Consultas.Add(c2);
+ await _db.SaveChangesAsync();
+
+ var d21 = new DetalleConsulta { ConsultaId = c2.Id, ServicioId = srvConsulta.Id, Cantidad =1, PrecioUnitario = srvConsulta.CostoBase, Subtotal = srvConsulta.CostoBase };
+ var d22 = new DetalleConsulta { ConsultaId = c2.Id, ServicioId = srvDespara.Id, Cantidad =1, PrecioUnitario = srvDespara.CostoBase, Subtotal = srvDespara.CostoBase };
+ _db.DetallesConsulta.AddRange(d21, d22);
+ c2.Total = d21.Subtotal + d22.Subtotal;
+ }
+
+ await _db.SaveChangesAsync();
+ }
+ }
+}

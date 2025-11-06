@@ -1,0 +1,52 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Domain.Repositories;
+
+namespace PetCareService.Web.Pages.Consultas;
+
+public class EditModel(IUnitOfWork uow) : PageModel
+{
+ [BindProperty] public Consulta Input { get; set; } = new();
+ public IEnumerable<SelectListItem> MascotasOptions { get; set; } = Enumerable.Empty<SelectListItem>();
+ public IEnumerable<SelectListItem> VeterinariosOptions { get; set; } = Enumerable.Empty<SelectListItem>();
+
+ public async Task<IActionResult> OnGetAsync(int id)
+ {
+ var entity = await uow.Consultas.GetByIdAsync(id);
+ if (entity == null) return NotFound();
+ Input = entity;
+ await LoadOptions();
+ return Page();
+ }
+ public async Task<IActionResult> OnPostAsync()
+ {
+ if (!ModelState.IsValid)
+ {
+ await LoadOptions();
+ return Page();
+ }
+ var db = await uow.Consultas.GetByIdAsync(Input.Id);
+ if (db == null) return NotFound();
+ db.MascotaId = Input.MascotaId;
+ db.VeterinarioId = Input.VeterinarioId;
+ db.Fecha = Input.Fecha;
+ db.Observaciones = Input.Observaciones;
+ db.Total = Input.Total;
+ await uow.CommitAsync();
+ return RedirectToPage("Index");
+ }
+ private async Task LoadOptions()
+ {
+ MascotasOptions = await uow.MascotasQueryable.Include(m => m.Cliente)
+ .OrderBy(m => m.Nombre)
+ .Select(m => new SelectListItem { Value = m.Id.ToString(), Text = m.Nombre + " (" + m.Cliente.Nombre + " " + m.Cliente.Apellido + ")" })
+ .ToListAsync();
+ VeterinariosOptions = await uow.VeterinariosQueryable
+ .OrderBy(v => v.Apellido).ThenBy(v => v.Nombre)
+ .Select(v => new SelectListItem { Value = v.Id.ToString(), Text = v.Nombre + " " + v.Apellido })
+ .ToListAsync();
+ }
+}

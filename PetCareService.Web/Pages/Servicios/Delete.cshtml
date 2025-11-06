@@ -1,0 +1,18 @@
+@page "{id:int}"
+@model PetCareService.Web.Pages.Servicios.DeleteModel
+@{
+ ViewData["Title"] = "Eliminar Servicio";
+}
+<h1>Eliminar</h1>
+<div class="alert alert-warning">¿Confirmas que deseas eliminar este servicio?</div>
+<dl class="row">
+ <dt class="col-sm-3">Nombre</dt>
+ <dd class="col-sm-9">@Model.Entity?.Nombre</dd>
+ <dt class="col-sm-3">Costo base</dt>
+ <dd class="col-sm-9">@Model.Entity?.CostoBase.ToString("C")</dd>
+</dl>
+<form method="post">
+ <input type="hidden" asp-for="Id" />
+ <button class="btn btn-danger" type="submit">Eliminar</button>
+ <a asp-page="Index" class="btn btn-secondary ms-2">Cancelar</a>
+</form>

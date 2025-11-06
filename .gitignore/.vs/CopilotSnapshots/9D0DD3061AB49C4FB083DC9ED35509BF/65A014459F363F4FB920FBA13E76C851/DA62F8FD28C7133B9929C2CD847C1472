@@ -1,0 +1,46 @@
+﻿@page
+@model PetCareService.Web.Pages.Servicios.IndexModel
+@{
+ ViewData["Title"] = "Servicios";
+}
+<h1 class="mb-3">Servicios</h1>
+@if (TempData["ServicioSuccess"] is string ok)
+{
+ <div class="alert alert-success">@ok</div>
+}
+@if (TempData["ServicioWarning"] is string warn)
+{
+ <div class="alert alert-warning">@warn</div>
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <form method="get" class="d-flex" role="search">
+ <input name="q" value="@Model.Q" class="form-control me-2" placeholder="Buscar por nombre" />
+ <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+ </form>
+ <a asp-page="Create" class="btn btn-primary">Nuevo servicio</a>
+</div>
+<table class="table table-striped align-middle">
+ <thead><tr><th>Nombre</th><th>Descripción</th><th class="text-end">Costo base</th><th></th></tr></thead>
+ <tbody>
+ @foreach (var s in Model.Servicios)
+ {
+ <tr>
+ <td>@s.Nombre</td>
+ <td>@s.Descripcion</td>
+ <td class="text-end">@s.CostoBase.ToString("C")</td>
+ <td class="text-end">
+ <a asp-page="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+ <a asp-page="Delete" asp-route-id="@s.Id" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
+ </td>
+ </tr>
+ }
+ </tbody>
+</table>
+@{
+ var route = new Dictionary<string, string?>
+ {
+ ["q"] = Model.Q,
+ ["handler"] = null
+ };
+}
+<partial name="Shared/_Pagination" model="@(new PaginationModel { Page = Model.PageNumber, TotalPages = Model.TotalPages, TotalCount = Model.TotalCount, PageSize =10, RouteValues = route })" />

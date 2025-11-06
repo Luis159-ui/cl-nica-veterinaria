@@ -1,0 +1,40 @@
+﻿@page
+@model PetCareService.Web.Pages.Clientes.IndexModel
+@{
+ ViewData["Title"] = "Clientes";
+}
+<h1 class="mb-3">Clientes</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <form method="get" class="d-flex" role="search">
+ <input name="q" value="@Model.Q" class="form-control me-2" placeholder="Buscar por nombre o email" />
+ <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+ </form>
+ <a asp-page="Create" class="btn btn-primary">Nuevo cliente</a>
+</div>
+<table class="table table-striped align-middle">
+ <thead>
+ <tr>
+ <th>Nombre</th>
+ <th>Apellido</th>
+ <th>Email</th>
+ <th>Teléfono</th>
+ <th></th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var c in Model.Clientes)
+ {
+ <tr>
+ <td>@c.Nombre</td>
+ <td>@c.Apellido</td>
+ <td>@c.Email</td>
+ <td>@c.Telefono</td>
+ <td class="text-end">
+ <a asp-page="Details" asp-route-id="@c.Id" class="btn btn-sm btn-outline-secondary">Detalles</a>
+ <a asp-page="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary ms-1">Editar</a>
+ <a asp-page="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger ms-1">Eliminar</a>
+ </td>
+ </tr>
+ }
+ </tbody>
+</table>

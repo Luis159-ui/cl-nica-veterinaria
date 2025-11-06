@@ -1,0 +1,75 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Infrastructure.Data;
+using PetCareService.Infrastructure.Repositories;
+using PetCareService.Domain.Repositories;
+using AutoMapper;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// EF Core + SQL Server
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Server=(localdb)\\MSSQLLocalDB;Database=PetCareDb;Trusted_Connection=True;MultipleActiveResultSets=true";
+builder.Services.AddDbContext<PetCareDbContext>(options => options.UseSqlServer(connectionString));
+
+// Identity
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+{
+ options.SignIn.RequireConfirmedAccount = false;
+})
+ .AddEntityFrameworkStores<PetCareDbContext>()
+ .AddDefaultUI();
+
+builder.Services.ConfigureApplicationCookie(o =>
+{
+ o.LoginPath = "/Identity/Account/Login";
+ o.LogoutPath = "/Identity/Account/Logout";
+ o.AccessDeniedPath = "/Identity/Account/AccessDenied";
+});
+
+// AutoMapper
+builder.Services.AddAutoMapper(typeof(PetCareService.Web.Profiles.MappingProfile));
+ 
+// UoW
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+// Seeder
+builder.Services.AddScoped<PetCareService.Infrastructure.Seeding.DataSeeder>();
+
+// MVC + Razor Pages (para Identity UI)
+builder.Services.AddControllersWithViews();
+builder.Services.AddRazorPages();
+
+var app = builder.Build();
+
+// Run migrations and seed on startup
+using (var scope = app.Services.CreateScope())
+{
+ var db = scope.ServiceProvider.GetRequiredService<PetCareDbContext>();
+ await db.Database.MigrateAsync();
+ var seeder = scope.ServiceProvider.GetRequiredService<PetCareService.Infrastructure.Seeding.DataSeeder>();
+ await seeder.SeedAsync();
+}
+
+// Pipeline
+if (!app.Environment.IsDevelopment())
+{
+ app.UseExceptionHandler("/Home/Error");
+ app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapStaticAssets();
+
+app.MapControllerRoute(
+ name: "default",
+ pattern: "{controller=Home}/{action=Index}/{id?}")
+ .WithStaticAssets();
+
+// Identity Razor Pages endpoints
+app.MapRazorPages();
+
+app.Run();

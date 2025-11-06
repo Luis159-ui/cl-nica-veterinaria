@@ -1,0 +1,25 @@
+html{font-size:14px}
+@media (min-width:768px){html{font-size:16px}}
+html{position:relative;min-height:100%}
+body{margin-bottom:60px}
+.btn:focus,.btn:active:focus,.btn-link.nav-link:focus,.form-control:focus,.form-check-input:focus{box-shadow:000 .1rem white,000 .25rem #258cfb}
+
+/* Dashboard */
+.hero{background:linear-gradient(135deg,#e3f2fd0%,#e8f5e9100%)}
+.kpi-card .kpi-label{font-size:.9rem;color:#6c757d;text-transform:uppercase;letter-spacing:.04em}
+.kpi-card .kpi-value{font-size:1.6rem;font-weight:700}
+
+/* Tiles as buttons */
+.tile-btn{position:relative;padding:1rem1.25rem;border:1px solid #e9ecef}
+.tile-btn .tile-label{font-weight:600;color:#495057}
+.tile-btn .tile-value{position:absolute;right:.75rem;top:.6rem}
+.tile-btn:hover{border-color:#ced4da;background-color:#f8f9fa}
+
+/* Quick actions */
+.btn-action{padding:.8rem1rem}
+
+.table-hover tbody tr:hover{background-color:#f8f9fa}
+
+/* Utilities */
+.card{border-radius:.6rem}
+.navbar-brand{letter-spacing:.3px}

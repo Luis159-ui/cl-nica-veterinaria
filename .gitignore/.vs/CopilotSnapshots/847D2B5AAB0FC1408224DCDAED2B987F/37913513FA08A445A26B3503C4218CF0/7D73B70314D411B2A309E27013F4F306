@@ -1,0 +1,17 @@
+﻿namespace PetCareService.Domain.Entities;
+
+public class Consulta
+{
+ public int Id { get; set; }
+ public DateTime Fecha { get; set; } = DateTime.UtcNow;
+ public string? Notas { get; set; }
+
+ // FKs
+ public int ClienteId { get; set; }
+ public Cliente Cliente { get; set; } = null!;
+ public int VeterinarioId { get; set; }
+ public Veterinario Veterinario { get; set; } = null!;
+
+ // Relaciones
+ public ICollection<DetalleConsulta> Detalles { get; set; } = new List<DetalleConsulta>();
+}

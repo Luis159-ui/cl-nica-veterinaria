@@ -1,0 +1,146 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using PetCareService.Domain.Entities;
+using PetCareService.Infrastructure.Data;
+
+namespace PetCareService.Infrastructure.Seeding;
+
+public class DataSeeder
+{
+ private readonly PetCareDbContext _db;
+ private readonly UserManager<IdentityUser> _userManager;
+ private readonly RoleManager<IdentityRole> _roleManager;
+
+ public DataSeeder(PetCareDbContext db, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+ {
+ _db = db;
+ _userManager = userManager;
+ _roleManager = roleManager;
+ }
+
+ public async Task SeedAsync()
+ {
+ //0) Seed de identidad (roles y usuario admin)
+ await SeedIdentityAsync();
+
+ // Evitar duplicados de datos de dominio: sembrar solo si aún no hay clientes
+ if (await _db.Clientes.AnyAsync()) return;
+
+ var rnd = new Random(1234);
+
+ //1) Clientes (5)
+ var clientes = new List<Cliente>
+ {
+ new() { Nombre = "Ana", Apellido = "Pérez", Email = "ana@example.com", Telefono = "555-1000", Direccion = "Calle1" },
+ new() { Nombre = "Luis", Apellido = "Gómez", Email = "luis@example.com", Telefono = "555-2000", Direccion = "Calle2" },
+ new() { Nombre = "María", Apellido = "Fernández", Email = "maria@example.com", Telefono = "555-3000", Direccion = "Calle3" },
+ new() { Nombre = "Juan", Apellido = "Rodríguez", Email = "juan@example.com", Telefono = "555-4000", Direccion = "Calle4" },
+ new() { Nombre = "Sofía", Apellido = "López", Email = "sofia@example.com", Telefono = "555-5000", Direccion = "Calle5" }
+ };
+ _db.Clientes.AddRange(clientes);
+ await _db.SaveChangesAsync();
+
+ //2) Mascotas (5)
+ string[] especies = ["Perro", "Gato", "Ave", "Conejo", "Tortuga"];
+ string[] razas = ["Labrador", "Siames", "Canario", "Mini Lop", "Oreada"];
+ var mascotas = Enumerable.Range(1,5).Select(i => new Mascota
+ {
+ Nombre = i %2 ==0 ? $"Fido{i}" : $"Mishi{i}",
+ Especie = especies[i -1],
+ Raza = razas[i -1],
+ FechaNacimiento = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-rnd.Next(1,12)).AddDays(-rnd.Next(0,365))),
+ ClienteId = clientes[rnd.Next(clientes.Count)].Id
+ }).ToList();
+ _db.Mascotas.AddRange(mascotas);
+ await _db.SaveChangesAsync();
+
+ //3) Veterinarios (5)
+ var veterinarios = new List<Veterinario>
+ {
+ new() { Nombre = "Carla", Apellido = "Suárez", Matricula = "VET-001", Email = "carla.vet@example.com", Telefono = "555-1101" },
+ new() { Nombre = "Diego", Apellido = "López", Matricula = "VET-002", Email = "diego.vet@example.com", Telefono = "555-1102" },
+ new() { Nombre = "Laura", Apellido = "García", Matricula = "VET-003", Email = "laura.vet@example.com", Telefono = "555-1103" },
+ new() { Nombre = "Andrés", Apellido = "Paz", Matricula = "VET-004", Email = "andres.vet@example.com", Telefono = "555-1104" },
+ new() { Nombre = "Marta", Apellido = "Sosa", Matricula = "VET-005", Email = "marta.vet@example.com", Telefono = "555-1105" }
+ };
+ _db.Veterinarios.AddRange(veterinarios);
+ await _db.SaveChangesAsync();
+
+ //4) Servicios (5)
+ var servicios = new List<Servicio>
+ {
+ new() { Nombre = "Consulta General", Descripcion = "Revisión de rutina", CostoBase =30.00m },
+ new() { Nombre = "Vacunación", Descripcion = "Aplicación de vacunas", CostoBase =20.00m },
+ new() { Nombre = "Desparasitación", Descripcion = "Tratamiento antiparasitario", CostoBase =15.00m },
+ new() { Nombre = "Control dental", Descripcion = "Limpieza dental", CostoBase =45.00m },
+ new() { Nombre = "Radiografía", Descripcion = "Placas radiográficas", CostoBase =60.00m }
+ };
+ _db.Servicios.AddRange(servicios);
+ await _db.SaveChangesAsync();
+
+ //5) Consultas (5)
+ var consultas = Enumerable.Range(1,5).Select(i => new Consulta
+ {
+ Fecha = DateTime.UtcNow.AddDays(-i),
+ MascotaId = mascotas[rnd.Next(mascotas.Count)].Id,
+ VeterinarioId = veterinarios[rnd.Next(veterinarios.Count)].Id,
+ Total =0m
+ }).ToList();
+ _db.Consultas.AddRange(consultas);
+ await _db.SaveChangesAsync();
+
+ //6) DetallesConsulta (5) - un detalle por consulta
+ var detalles = new List<DetalleConsulta>();
+ foreach (var c in consultas)
+ {
+ var srv = servicios[rnd.Next(servicios.Count)];
+ var cantidad =1;
+ var precio = srv.CostoBase;
+ detalles.Add(new DetalleConsulta
+ {
+ ConsultaId = c.Id,
+ ServicioId = srv.Id,
+ Cantidad = cantidad,
+ PrecioUnitario = precio,
+ Subtotal = precio * cantidad
+ });
+ }
+ _db.DetallesConsulta.AddRange(detalles);
+
+ // Calcular total por consulta basado en los detalles preparados
+ foreach (var c in consultas)
+ {
+ c.Total = detalles.Where(d => d.ConsultaId == c.Id).Sum(d => d.Subtotal);
+ }
+
+ await _db.SaveChangesAsync();
+ }
+
+ private async Task SeedIdentityAsync()
+ {
+ const string adminRole = "Admin";
+ const string userRole = "User";
+ const string adminEmail = "admin@petcare.local";
+ const string adminPassword = "P@ssw0rd!23";
+
+ if (!await _roleManager.RoleExistsAsync(adminRole))
+ {
+ await _roleManager.CreateAsync(new IdentityRole(adminRole));
+ }
+ if (!await _roleManager.RoleExistsAsync(userRole))
+ {
+ await _roleManager.CreateAsync(new IdentityRole(userRole));
+ }
+
+ var admin = await _userManager.FindByEmailAsync(adminEmail);
+ if (admin == null)
+ {
+ admin = new IdentityUser { UserName = adminEmail, Email = adminEmail, EmailConfirmed = true };
+ var createResult = await _userManager.CreateAsync(admin, adminPassword);
+ if (createResult.Succeeded)
+ {
+ await _userManager.AddToRoleAsync(admin, adminRole);
+ }
+ }
+ }
+}

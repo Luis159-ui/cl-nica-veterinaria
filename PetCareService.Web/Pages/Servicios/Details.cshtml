@@ -1,0 +1,16 @@
+@page "{id:int}"
+@model PetCareService.Web.Pages.Servicios.DetailsModel
+@{
+ ViewData["Title"] = "Detalle Servicio";
+}
+<h1>Detalle del servicio</h1>
+<hr />
+<dl class="row">
+ <dt class="col-sm-2">Nombre</dt>
+ <dd class="col-sm-10">@Model.Entity?.Nombre</dd>
+ <dt class="col-sm-2">Descripción</dt>
+ <dd class="col-sm-10">@Model.Entity?.Descripcion</dd>
+ <dt class="col-sm-2">Costo base</dt>
+ <dd class="col-sm-10">@Model.Entity?.CostoBase.ToString("C")</dd>
+</dl>
+<a asp-page="Index" class="btn btn-secondary">Volver</a>

@@ -1,0 +1,127 @@
+﻿@page "{id:int}"
+@model PetCareService.Web.Pages.Consultas.EditModel
+@{
+ ViewData["Title"] = "Editar Consulta";
+ var preciosJson = System.Text.Json.JsonSerializer.Serialize(Model.ServiciosPrecios);
+}
+<h1>Editar consulta</h1>
+<hr />
+<form method="post" class="row g-3">
+ <input type="hidden" asp-for="Input.Id" />
+ <div class="col-md-4">
+ <label asp-for="Input.MascotaId" class="form-label"></label>
+ <select asp-for="Input.MascotaId" asp-items="Model.MascotasOptions" class="form-select"></select>
+ <span asp-validation-for="Input.MascotaId" class="text-danger"></span>
+ </div>
+ <div class="col-md-4">
+ <label asp-for="Input.VeterinarioId" class="form-label"></label>
+ <select asp-for="Input.VeterinarioId" asp-items="Model.VeterinariosOptions" class="form-select"></select>
+ <span asp-validation-for="Input.VeterinarioId" class="text-danger"></span>
+ </div>
+ <div class="col-md-4">
+ <label asp-for="Input.Fecha" class="form-label"></label>
+ <input asp-for="Input.Fecha" class="form-control" />
+ <span asp-validation-for="Input.Fecha" class="text-danger"></span>
+ </div>
+ <div class="col-12">
+ <label asp-for="Input.Observaciones" class="form-label"></label>
+ <textarea asp-for="Input.Observaciones" class="form-control" rows="3"></textarea>
+ <span asp-validation-for="Input.Observaciones" class="text-danger"></span>
+ </div>
+
+ <div class="col-12">
+ <h5>Servicios</h5>
+ <div id="detalles-container">
+ @for (int i =0; i < Model.Detalles.Count; i++)
+ {
+ <div class="row g-2 align-items-end mb-2 detalle-row">
+ <div class="col-md-8">
+ <label class="form-label">Servicio</label>
+ <select class="form-select servicio" asp-for="Detalles[@i].ServicioId" asp-items="Model.ServiciosOptions"></select>
+ </div>
+ <div class="col-md-3">
+ <label class="form-label">Cantidad</label>
+ <input class="form-control cantidad" asp-for="Detalles[@i].Cantidad" />
+ </div>
+ <div class="col-md-1 d-grid">
+ <button type="button" class="btn btn-outline-danger remove-detalle"><i class="bi bi-x"></i></button>
+ </div>
+ </div>
+ }
+ </div>
+ <button type="button" class="btn btn-outline-secondary" id="add-detalle"><i class="bi bi-plus"></i> Agregar servicio</button>
+ </div>
+
+ <div class="col-md-3 ms-auto">
+ <label asp-for="Input.Total" class="form-label"></label>
+ <input asp-for="Input.Total" id="total" class="form-control text-end" readonly />
+ <span asp-validation-for="Input.Total" class="text-danger"></span>
+ </div>
+ <div class="col-12">
+ <button type="submit" class="btn btn-primary">Guardar</button>
+ <a asp-page="Index" class="btn btn-secondary ms-2">Cancelar</a>
+ </div>
+</form>
+@section Scripts{
+ <partial name="_ValidationScriptsPartial" />
+ <script>
+ (function(){
+ const precios = @Html.Raw(preciosJson);
+ const container = document.getElementById('detalles-container');
+ const addBtn = document.getElementById('add-detalle');
+ const totalInput = document.getElementById('total');
+ const template = () => {
+ const index = container.querySelectorAll('.detalle-row').length;
+ return `
+ <div class="row g-2 align-items-end mb-2 detalle-row">
+ <div class="col-md-8">
+ <label class="form-label">Servicio</label>
+ <select class="form-select servicio" name="Detalles[${index}].ServicioId">
+ ${@Html.Raw(string.Join("", Model.ServiciosOptions.Select(o => $"<option value=\"{o.Value}\">{o.Text}</option>")))}
+ </select>
+ </div>
+ <div class="col-md-3">
+ <label class="form-label">Cantidad</label>
+ <input class="form-control cantidad" name="Detalles[${index}].Cantidad" value="1" />
+ </div>
+ <div class="col-md-1 d-grid">
+ <button type="button" class="btn btn-outline-danger remove-detalle"><i class="bi bi-x"></i></button>
+ </div>
+ </div>`;
+ };
+ function recalc(){
+ let total =0;
+ container.querySelectorAll('.detalle-row').forEach(row =>{
+ const sel = row.querySelector('.servicio');
+ const qty = parseFloat(row.querySelector('.cantidad')?.value || '0');
+ const id = parseInt(sel?.value || '0');
+ const precio = precios[id] ??0;
+ total += (precio * (isNaN(qty)?0:qty));
+ });
+ totalInput.value = total.toFixed(2);
+ }
+ addBtn?.addEventListener('click', function(){
+ container.insertAdjacentHTML('beforeend', template());
+ recalc();
+ });
+ container?.addEventListener('input', function(e){
+ if(e.target.classList.contains('cantidad')) recalc();
+ });
+ container?.addEventListener('change', function(e){
+ if(e.target.classList.contains('servicio')) recalc();
+ });
+ container?.addEventListener('click', function(e){
+ if(e.target.closest('.remove-detalle')){
+ e.target.closest('.detalle-row').remove();
+ const rows = container.querySelectorAll('.detalle-row');
+ rows.forEach((row, idx) => {
+ row.querySelector('[name$=".ServicioId"]').setAttribute('name', `Detalles[${idx}].ServicioId`);
+ row.querySelector('[name$=".Cantidad"]').setAttribute('name', `Detalles[${idx}].Cantidad`);
+ });
+ recalc();
+ }
+ });
+ recalc();
+ })();
+ </script>
+}
